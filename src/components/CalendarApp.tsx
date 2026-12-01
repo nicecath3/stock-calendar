@@ -42,6 +42,12 @@ export function CalendarApp({ initialMonth, today, months }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+      {/* 서비스 소개: 검색엔진이 읽을 수 있는 글이 첫 화면에 있도록 */}
+      <p className="mb-6 max-w-prose text-sm leading-relaxed text-ink-soft">
+        <strong className="font-bold text-ink">증시 캘린더</strong>는 네 마녀의 날, FOMC, CPI 발표처럼 한국·미국
+        증시를 흔들 수 있는 일정을 모아 매일 업데이트해요.
+      </p>
+
       <UpcomingStrip months={months} today={today} onPick={jumpTo} />
 
       {/* 달이 바뀌거나 카드로 이동하면 선택한 날짜·필터를 새로 시작 */}

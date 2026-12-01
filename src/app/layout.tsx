@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans_KR } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -18,21 +19,33 @@ const barlow = Barlow_Condensed({
   subsets: ["latin"],
 });
 
+// 검색엔진 소유 확인 코드. 네이버 서치어드바이저·구글 서치 콘솔에서 받은 값을
+// Vercel 환경 변수(NAVER_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION)에 넣으면 자동으로 들어가요.
+const naverVerification = process.env.NAVER_SITE_VERIFICATION;
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  applicationName: "증시 캘린더",
+  // 공유 이미지·대표 주소 같은 URL 을 이 주소 기준으로 만들어요
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: "증시 캘린더 | 한국·미국 증시 일정",
-    template: "%s | 증시 캘린더",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "네 마녀의 날, FOMC, CPI 발표 등 한국·미국 증시 변동성에 영향을 주는 일정을 캘린더로 한눈에 확인하세요.",
+  description: SITE_DESCRIPTION,
   keywords: ["증시 캘린더", "증시 일정", "주식 캘린더", "네 마녀의 날", "FOMC", "CPI", "선물옵션 만기일"],
+  alternates: { canonical: "/" },
   openGraph: {
-    siteName: "증시 캘린더",
-    title: "증시 캘린더 | 한국·미국 증시 일정",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
     description: "네 마녀의 날, FOMC, CPI까지 변동성 큰 날을 한눈에 확인하세요.",
+    url: "/",
     locale: "ko_KR",
     type: "website",
+  },
+  verification: {
+    google: googleVerification,
+    other: naverVerification ? { "naver-site-verification": naverVerification } : undefined,
   },
 };
 
