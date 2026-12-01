@@ -1,18 +1,10 @@
 @import "tailwindcss";
 
-/* 다크 모드 */
-[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #0f1721;
-  --surface: #172230;
-  --ink: #e4e9ef;
-  --ink-soft: #8e9bab;
-  --line: #273444;
-  --heat-1: #5f6c7b;
-  --heat-2: #f2b544;
-  --heat-3: #f2683a;
-  --hatch: rgb(228 233 239 / 0.16);
-}
+/*
+ * 주의: 라이트(:root 포함) 블록이 반드시 다크 블록보다 위에 있어야 해요.
+ * 다크 모드일 때 <html> 은 :root 와 [data-theme="dark"] 에 둘 다 해당하는데,
+ * 우선순위가 같아서 파일에서 나중에 나온 쪽이 이겨요.
+ */
 
 /* 라이트 모드 (기본) */
 :root,
@@ -27,6 +19,20 @@
   --heat-2: #f0a830;
   --heat-3: #e2531b;
   --hatch: rgb(20 32 46 / 0.07);
+}
+
+/* 다크 모드 */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1721;
+  --surface: #172230;
+  --ink: #e4e9ef;
+  --ink-soft: #8e9bab;
+  --line: #273444;
+  --heat-1: #5f6c7b;
+  --heat-2: #f2b544;
+  --heat-3: #f2683a;
+  --hatch: rgb(228 233 239 / 0.16);
 }
 
 @theme inline {
