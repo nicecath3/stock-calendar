@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-01T00:00:00+09:00",
+  "updatedAt": "2026-12-01T11:28:46+09:00",
   "events": [
     {
       "id": "2026-12-01-kr-export",
@@ -21,16 +21,8 @@
       "category": "경제지표",
       "importance": 3,
       "title": "미국 11월 고용보고서",
-      "summary": "비농업 고용과 실업률 결과에 따라 FOMC 직전 금리 기대가 크게 움직일 수 있어요.",
-      "confirmed": false,
-      "forecast": {
-        "metric": "비농업 고용 증감",
-        "consensus": "+15.0만 명",
-        "previous": "+12.1만 명",
-        "source": "시장 컨센서스",
-        "asOf": "2026-12-01",
-        "sample": true
-      }
+      "summary": "비농업 고용과 실업률 결과에 따라 FOMC 직전 금리 인상 기대가 크게 움직일 수 있어요.",
+      "confirmed": true
     },
     {
       "id": "2026-12-10-us-cpi",
@@ -40,16 +32,8 @@
       "category": "경제지표",
       "importance": 3,
       "title": "미국 11월 소비자물가(CPI)",
-      "summary": "물가가 예상보다 높으면 금리 인하 기대가 줄어 성장주 중심으로 흔들릴 수 있어요.",
-      "confirmed": false,
-      "forecast": {
-        "metric": "CPI 전년 대비",
-        "consensus": "2.8%",
-        "previous": "2.9%",
-        "source": "시장 컨센서스",
-        "asOf": "2026-12-01",
-        "sample": true
-      }
+      "summary": "FOMC 결과가 나온 직후 발표돼요. 물가가 예상보다 높으면 금리 인상 기대가 커져 성장주 중심으로 흔들릴 수 있어요.",
+      "confirmed": true
     },
     {
       "id": "2026-12-10-us-fomc",
@@ -58,28 +42,23 @@
       "country": "US",
       "category": "금리",
       "importance": 3,
-      "title": "FOMC 금리 결정·점도표 발표",
-      "summary": "올해 마지막 FOMC예요. 금리 결정과 함께 내년 금리 경로(점도표)가 나오고, 04:30부터 의장 기자회견이 이어져요.",
+      "title": "FOMC 금리 결정·점도표 발표 (12/8~9 현지)",
+      "summary": "올해 마지막 FOMC예요. 시장은 0.25%p 인상을 거의 다 반영하고 있어요. 금리 결정과 함께 내년 금리 경로(점도표)가 나오고 의장 기자회견이 이어져요.",
       "confirmed": true,
       "forecast": {
         "metric": "기준금리 결정 확률",
         "probabilities": [
           {
-            "label": "동결",
-            "percent": 68
-          },
-          {
-            "label": "0.25%p 인하",
-            "percent": 30
-          },
-          {
             "label": "0.25%p 인상",
-            "percent": 2
+            "percent": 86
+          },
+          {
+            "label": "0.5%p 인상",
+            "percent": 14
           }
         ],
-        "source": "CME FedWatch",
-        "asOf": "2026-12-01",
-        "sample": true
+        "source": "CME FedWatch (10월 CPI 발표 직후 기준)",
+        "asOf": "2026-11-10"
       }
     },
     {
@@ -100,8 +79,8 @@
       "category": "지수변경",
       "importance": 2,
       "title": "코스피200 정기변경 적용",
-      "summary": "편입·편출 종목은 패시브 자금이 들어오거나 빠지면서 거래량이 크게 늘 수 있어요.",
-      "confirmed": false
+      "summary": "11월 18일 발표대로 코스피200에 두산퓨얼셀·효성·대덕전자 등 11개가 들어오고 OCI·영풍·한샘 등 12개가 빠져요. 패시브 자금 때문에 거래량이 크게 늘 수 있어요.",
+      "confirmed": true
     },
     {
       "id": "2026-12-11-us-ppi",
@@ -112,15 +91,7 @@
       "importance": 2,
       "title": "미국 11월 생산자물가(PPI)",
       "summary": "CPI 다음 날 나오는 물가 지표로, 물가 흐름을 한 번 더 확인하는 자료예요.",
-      "confirmed": false,
-      "forecast": {
-        "metric": "PPI 전월 대비",
-        "consensus": "0.2%",
-        "previous": "0.3%",
-        "source": "시장 컨센서스",
-        "asOf": "2026-12-01",
-        "sample": true
-      }
+      "confirmed": false
     },
     {
       "id": "2026-12-16-us-retail",
@@ -131,15 +102,7 @@
       "importance": 2,
       "title": "미국 11월 소매판매",
       "summary": "연말 소비 시즌 성적표예요. 소비 관련주와 경기 기대에 영향을 줘요.",
-      "confirmed": false,
-      "forecast": {
-        "metric": "소매판매 전월 대비",
-        "consensus": "0.4%",
-        "previous": "0.1%",
-        "source": "시장 컨센서스",
-        "asOf": "2026-12-01",
-        "sample": true
-      }
+      "confirmed": false
     },
     {
       "id": "2026-12-18-global-boj",
@@ -148,24 +111,8 @@
       "category": "금리",
       "importance": 2,
       "title": "일본은행(BOJ) 금리 결정",
-      "summary": "엔화 흐름이 바뀌면 원·달러 환율과 외국인 수급에도 영향을 줄 수 있어요.",
-      "confirmed": false,
-      "forecast": {
-        "metric": "기준금리 결정 확률",
-        "probabilities": [
-          {
-            "label": "동결",
-            "percent": 55
-          },
-          {
-            "label": "0.25%p 인상",
-            "percent": 45
-          }
-        ],
-        "source": "OIS 시장 반영 확률",
-        "asOf": "2026-12-01",
-        "sample": true
-      }
+      "summary": "12월 17~18일 회의 결과예요. 로이터 설문(10월)에서 이코노미스트 86%가 1.50%로의 인상을 예상했어요. 엔화 흐름이 바뀌면 원·달러 환율과 외국인 수급에도 영향을 줄 수 있어요.",
+      "confirmed": false
     },
     {
       "id": "2026-12-18-us-witching",
