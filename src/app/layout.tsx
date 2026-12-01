@@ -45,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      data-theme="dark"
+      data-theme="light"
       // 테마 스크립트가 data-theme 를 바꾸므로 서버 렌더 값과 달라도 경고하지 않아요
       suppressHydrationWarning
       className={`${plexKr.variable} ${barlow.variable} h-full antialiased`}

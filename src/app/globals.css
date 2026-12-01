@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* 다크 모드 (기본) */
-:root,
+/* 다크 모드 */
 [data-theme="dark"] {
   color-scheme: dark;
   --paper: #0f1721;
@@ -15,7 +14,8 @@
   --hatch: rgb(228 233 239 / 0.16);
 }
 
-/* 라이트 모드 */
+/* 라이트 모드 (기본) */
+:root,
 [data-theme="light"] {
   color-scheme: light;
   --paper: #eceff2;
