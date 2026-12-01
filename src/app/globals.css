@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 다크 모드 (기본) */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1721;
+  --surface: #172230;
+  --ink: #e4e9ef;
+  --ink-soft: #8e9bab;
+  --line: #273444;
+  --heat-1: #5f6c7b;
+  --heat-2: #f2b544;
+  --heat-3: #f2683a;
+  --hatch: rgb(228 233 239 / 0.16);
+}
+
+/* 라이트 모드 */
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #eceff2;
+  --surface: #ffffff;
+  --ink: #14202e;
+  --ink-soft: #5b6877;
+  --line: #d3d9e0;
+  --heat-1: #a7b1bc;
+  --heat-2: #f0a830;
+  --heat-3: #e2531b;
+  --hatch: rgb(20 32 46 / 0.07);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* 바탕과 글자 */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+
+  /* 변동성 단계: 참고 / 주의 / 변동성 큼 */
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+
+  --font-sans: var(--font-plex-kr), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-barlow), var(--font-plex-kr), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum";
+  word-break: keep-all;
+}
+
+/* 휴장일: 거래가 없는 날을 사선으로 표시 */
+.closed-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 6px,
+    var(--hatch) 6px 7.5px
+  );
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

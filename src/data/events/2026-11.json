@@ -1,0 +1,264 @@
+{
+  "month": "2026-11",
+  "updatedAt": "2026-12-01T00:00:00+09:00",
+  "events": [
+    {
+      "id": "2026-11-01-kr-export",
+      "date": "2026-11-01",
+      "time": "09:00",
+      "country": "KR",
+      "category": "경제지표",
+      "importance": 2,
+      "title": "10월 수출입동향 발표",
+      "summary": "일요일 발표라 다음 날(2일) 장 시작과 함께 반도체·자동차 대형주에 반영될 수 있어요.",
+      "confirmed": true,
+      "forecast": {
+        "metric": "수출 전년 대비",
+        "consensus": "+5.0%",
+        "previous": "+3.2%",
+        "actual": "+6.1%",
+        "source": "시장 컨센서스",
+        "asOf": "2026-10-31",
+        "sample": true
+      },
+      "result": {
+        "headline": "10월 수출 6.1% 증가, 반도체 수출 호조",
+        "vsExpectation": "above",
+        "marketReaction": "2일 코스피 +0.8%",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-11-04-us-midterm",
+      "date": "2026-11-04",
+      "country": "US",
+      "category": "정치",
+      "importance": 3,
+      "title": "미국 중간선거 개표",
+      "summary": "현지시간 3일 투표, 한국시간 4일부터 개표 결과가 나와요. 상·하원 다수당에 따라 정책 기대가 바뀌며 업종별로 크게 움직일 수 있어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "하원은 야당, 상원은 여당이 다수",
+        "marketReaction": "S&P500 +1.1%, 나스닥 +1.4%",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-11-06-us-nfp",
+      "date": "2026-11-06",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 3,
+      "title": "미국 10월 고용보고서",
+      "summary": "비농업 고용과 실업률이 12월 FOMC 금리 기대를 좌우해요. 미국 서머타임이 끝나 발표 시각이 한국시간 22:30으로 바뀌었어요.",
+      "confirmed": false,
+      "forecast": {
+        "metric": "비농업 고용 증감",
+        "consensus": "+13.0만 명",
+        "previous": "+9.8만 명",
+        "actual": "+12.1만 명",
+        "source": "시장 컨센서스",
+        "asOf": "2026-11-05",
+        "sample": true
+      },
+      "result": {
+        "headline": "비농업 고용 12.1만 명 증가, 실업률 4.3%",
+        "vsExpectation": "below",
+        "marketReaction": "미국 10년물 금리 하락, 나스닥 +0.6%",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-11-12-kr-option-expiry",
+      "date": "2026-11-12",
+      "time": "15:20",
+      "country": "KR",
+      "category": "만기",
+      "importance": 2,
+      "title": "코스피200 옵션 만기일",
+      "summary": "매달 둘째 목요일 옵션 만기예요. 분기 동시만기보다는 작지만 장 마감 동시호가에 프로그램 매매가 늘 수 있어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-11-12-us-cpi",
+      "date": "2026-11-12",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 3,
+      "title": "미국 10월 소비자물가(CPI)",
+      "summary": "물가가 예상보다 높으면 금리 인하 기대가 줄어 성장주 중심으로 흔들릴 수 있어요.",
+      "confirmed": false,
+      "forecast": {
+        "metric": "CPI 전년 대비",
+        "consensus": "3.0%",
+        "previous": "3.0%",
+        "actual": "2.9%",
+        "source": "시장 컨센서스",
+        "asOf": "2026-11-11",
+        "sample": true
+      },
+      "result": {
+        "headline": "CPI 전년 대비 2.9% 상승, 물가 둔화",
+        "vsExpectation": "below",
+        "marketReaction": "나스닥 +1.5%, 원·달러 환율 하락",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-11-19-kr-csat",
+      "date": "2026-11-19",
+      "time": "10:00",
+      "country": "KR",
+      "category": "장운영",
+      "importance": 1,
+      "title": "수능일 개장 1시간 지연",
+      "summary": "대학수학능력시험 날이라 주식시장이 평소보다 1시간 늦은 10시에 열리고 오후 4시 30분에 마감했어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-11-20-us-nvda",
+      "date": "2026-11-20",
+      "time": "06:20",
+      "country": "US",
+      "category": "실적",
+      "importance": 3,
+      "title": "엔비디아 3분기 실적 발표",
+      "summary": "AI 반도체 수요를 가늠하는 실적이에요. 결과에 따라 SK하이닉스·삼성전자 등 국내 반도체주도 함께 움직이는 경우가 많아요.",
+      "confirmed": false,
+      "result": {
+        "headline": "매출과 다음 분기 전망 모두 시장 예상 상회",
+        "vsExpectation": "above",
+        "marketReaction": "엔비디아 시간외 +4%, 다음 날 SK하이닉스 +3.2%",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-11-20-us-option-expiry",
+      "date": "2026-11-20",
+      "time": "23:30",
+      "country": "US",
+      "category": "만기",
+      "importance": 1,
+      "title": "미국 월간 옵션 만기",
+      "summary": "매달 셋째 금요일 개별주식·지수 옵션이 만기돼요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-11-26-kr-bok",
+      "date": "2026-11-26",
+      "time": "10:00",
+      "country": "KR",
+      "category": "금리",
+      "importance": 3,
+      "title": "한국은행 금융통화위원회 금리 결정",
+      "summary": "올해 마지막 기준금리 결정이에요. 금리와 함께 나오는 경제전망에 따라 원·달러 환율과 은행·건설주가 움직일 수 있어요.",
+      "confirmed": false,
+      "forecast": {
+        "metric": "기준금리 결정 확률",
+        "probabilities": [
+          {
+            "label": "동결",
+            "percent": 70
+          },
+          {
+            "label": "0.25%p 인하",
+            "percent": 30
+          }
+        ],
+        "source": "채권시장 반영 확률",
+        "asOf": "2026-11-25",
+        "sample": true
+      },
+      "result": {
+        "headline": "기준금리 동결",
+        "vsExpectation": "inline",
+        "marketReaction": "원·달러 환율 보합, 코스피 +0.2%",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-11-26-us-holiday",
+      "date": "2026-11-26",
+      "country": "US",
+      "category": "휴장",
+      "importance": 1,
+      "title": "미국 증시 휴장 (추수감사절)",
+      "summary": "뉴욕증권거래소와 나스닥이 쉬어요. 미국장이 없어 이날 밤 국내 투자자들의 해외주식 거래도 멈춰요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-11-27-us-early-close",
+      "date": "2026-11-28",
+      "time": "03:00",
+      "country": "US",
+      "category": "장운영",
+      "importance": 1,
+      "title": "미국 블랙프라이데이 조기폐장",
+      "summary": "미국 증시가 현지시간 오후 1시(한국시간 28일 03:00)에 일찍 끝나요. 연말 소비 시즌 시작이라 유통주에 관심이 몰려요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-11-30-global-msci",
+      "date": "2026-11-30",
+      "country": "GLOBAL",
+      "category": "지수변경",
+      "importance": 2,
+      "title": "MSCI 반기 지수 변경 적용",
+      "summary": "MSCI 지수 편입·편출 종목은 외국인 패시브 자금이 장 마감에 몰려 거래량이 크게 늘 수 있어요.",
+      "confirmed": false
+    },
+    {
+      "id": "2026-11-30-kr-industry",
+      "date": "2026-11-30",
+      "time": "08:00",
+      "country": "KR",
+      "category": "경제지표",
+      "importance": 2,
+      "title": "10월 산업활동동향 발표",
+      "summary": "국가데이터처가 생산·소비·투자 흐름을 발표했어요. 반도체·자동차 생산이 줄면서 경기 둔화 우려가 커졌어요.",
+      "confirmed": true,
+      "forecast": {
+        "metric": "전산업생산 전월 대비",
+        "previous": "+3.2%",
+        "actual": "-2.1%",
+        "source": "국가데이터처",
+        "asOf": "2026-11-30"
+      },
+      "result": {
+        "headline": "생산·소비·투자 모두 감소, 두 달 만에 ‘트리플 감소’",
+        "marketReaction": "지표는 부진했지만 같은 날 증안펀드 기대에 코스피는 급등했어요."
+      }
+    },
+    {
+      "id": "2026-11-30-kr-stabilization-fund",
+      "date": "2026-11-30",
+      "country": "KR",
+      "category": "정책",
+      "importance": 3,
+      "title": "금융권 시장안정 긴급 점검회의, 증안펀드 확대",
+      "summary": "금융위원장 주재로 5대 금융지주 회장 등이 모여 증권시장안정펀드(증안펀드) 출자금 납입에 착수하고 규모를 더 늘리기로 했어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "기존 10조7600억 원 증안펀드 납입 착수, 추가 확대 합의 (증액 규모·투입 시점은 미정)",
+        "marketReaction": "코스피 +6.21%(5,221.17) 마감, 코스닥 +3.89%(736.55), 원·달러 환율 13.1원 하락"
+      }
+    },
+    {
+      "id": "2026-11-30-kr-sidecar",
+      "date": "2026-11-30",
+      "time": "12:16",
+      "country": "KR",
+      "category": "장운영",
+      "importance": 2,
+      "title": "코스피 매수 사이드카 발동",
+      "summary": "코스피200 선물이 급등하면서 프로그램 매수호가 효력이 5분간 멈췄어요. 올해 63번째 코스피 사이드카, 매수 사이드카로는 30번째예요.",
+      "confirmed": true,
+      "result": {
+        "headline": "발동 당시 코스피200 선물 795.40 (+5.05%)",
+        "marketReaction": "코스피는 장중 5,280선까지 오르며 11거래일 만에 5,000선을 회복했어요."
+      }
+    }
+  ]
+}

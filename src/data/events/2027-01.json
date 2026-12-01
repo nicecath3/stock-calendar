@@ -1,0 +1,199 @@
+{
+  "month": "2027-01",
+  "updatedAt": "2026-12-01T00:00:00+09:00",
+  "events": [
+    {
+      "id": "2027-01-01-kr-holiday",
+      "date": "2027-01-01",
+      "country": "KR",
+      "category": "휴장",
+      "importance": 1,
+      "title": "한국 증시 휴장 (신정)",
+      "summary": "새해 첫날이라 유가증권·코스닥 시장 모두 쉬어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-01-us-holiday",
+      "date": "2027-01-01",
+      "country": "US",
+      "category": "휴장",
+      "importance": 1,
+      "title": "미국 증시 휴장 (새해)",
+      "summary": "뉴욕증권거래소와 나스닥이 쉬어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-01-kr-export",
+      "date": "2027-01-01",
+      "time": "09:00",
+      "country": "KR",
+      "category": "경제지표",
+      "importance": 2,
+      "title": "12월·연간 수출입동향 발표",
+      "summary": "휴장일에 나오는 발표라 새해 첫 거래일에 반도체·자동차 대형주 흐름에 반영될 수 있어요. 연간 수출 실적도 함께 나와요.",
+      "confirmed": false
+    },
+    {
+      "id": "2027-01-04-kr-opening",
+      "date": "2027-01-04",
+      "time": "10:00",
+      "country": "KR",
+      "category": "장운영",
+      "importance": 1,
+      "title": "한국 증시 새해 첫 거래일",
+      "summary": "해마다 개장식 때문에 첫날은 정규장이 1시간 늦게 열려요. 올해 시간은 한국거래소 공지로 확정돼요.",
+      "confirmed": false
+    },
+    {
+      "id": "2027-01-07-global-ces",
+      "date": "2027-01-07",
+      "time": "03:00",
+      "country": "GLOBAL",
+      "category": "행사",
+      "importance": 2,
+      "title": "CES 2027 개막 (라스베이거스, 1/6~9 현지)",
+      "summary": "세계 최대 IT·가전 전시회예요. AI·로봇·자율주행 발표에 따라 국내 IT·부품주가 테마로 움직이는 경우가 많아요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-07-kr-samsung",
+      "date": "2027-01-07",
+      "time": "08:00",
+      "country": "KR",
+      "category": "실적",
+      "importance": 3,
+      "title": "삼성전자 4분기 잠정실적",
+      "summary": "국내 기업 중 가장 먼저 나오는 분기 실적이라 반도체 업황과 코스피 실적 시즌 분위기를 가늠하는 지표예요.",
+      "confirmed": false
+    },
+    {
+      "id": "2027-01-08-us-nfp",
+      "date": "2027-01-08",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 3,
+      "title": "미국 12월 고용보고서",
+      "summary": "새해 첫 고용 지표예요. 1월 FOMC를 앞두고 금리 기대를 크게 바꿀 수 있어요.",
+      "confirmed": false
+    },
+    {
+      "id": "2027-01-13-us-cpi",
+      "date": "2027-01-13",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 3,
+      "title": "미국 12월 소비자물가(CPI)",
+      "summary": "물가가 예상보다 높으면 금리 인하 기대가 줄어 성장주 중심으로 흔들릴 수 있어요.",
+      "confirmed": false
+    },
+    {
+      "id": "2027-01-14-kr-bok",
+      "date": "2027-01-14",
+      "time": "10:00",
+      "country": "KR",
+      "category": "금리",
+      "importance": 3,
+      "title": "한국은행 금융통화위원회 금리 결정",
+      "summary": "올해 첫 기준금리 결정이에요. 결과에 따라 원·달러 환율과 은행·건설주가 움직일 수 있어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-14-kr-option-expiry",
+      "date": "2027-01-14",
+      "time": "15:20",
+      "country": "KR",
+      "category": "만기",
+      "importance": 2,
+      "title": "코스피200 옵션 만기일",
+      "summary": "매달 둘째 목요일 옵션 만기예요. 금통위와 같은 날이라 장 막판 변동성이 커질 수 있어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-15-global-tsmc",
+      "date": "2027-01-15",
+      "time": "15:00",
+      "country": "GLOBAL",
+      "category": "실적",
+      "importance": 2,
+      "title": "TSMC 4분기 실적 발표",
+      "summary": "세계 최대 파운드리 실적과 올해 투자 계획이 나와요. AI 반도체 수요 전망에 따라 국내 반도체주도 함께 움직여요.",
+      "confirmed": false
+    },
+    {
+      "id": "2027-01-15-us-option-expiry",
+      "date": "2027-01-15",
+      "time": "23:30",
+      "country": "US",
+      "category": "만기",
+      "importance": 1,
+      "title": "미국 월간 옵션 만기",
+      "summary": "매달 셋째 금요일 개별주식·지수 옵션이 만기돼요. 다음 월요일이 휴장이라 3일 연휴 전 마지막 거래일이에요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-18-us-holiday",
+      "date": "2027-01-18",
+      "country": "US",
+      "category": "휴장",
+      "importance": 1,
+      "title": "미국 증시 휴장 (마틴 루터 킹 데이)",
+      "summary": "매년 1월 셋째 월요일이에요. 미국장이 쉬어 이날 밤 해외주식 거래도 멈춰요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-22-global-boj",
+      "date": "2027-01-22",
+      "country": "GLOBAL",
+      "category": "금리",
+      "importance": 2,
+      "title": "일본은행(BOJ) 금리 결정·경제전망 보고서",
+      "summary": "1월 21~22일 회의 결과와 함께 경제·물가 전망 보고서가 나와요. 엔화 흐름이 바뀌면 원·달러 환율과 외국인 수급에도 영향을 줄 수 있어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-28-us-fomc",
+      "date": "2027-01-28",
+      "time": "04:00",
+      "country": "US",
+      "category": "금리",
+      "importance": 3,
+      "title": "FOMC 금리 결정",
+      "summary": "올해 첫 FOMC예요(1월 26~27일 현지). 04:30부터 의장 기자회견이 이어져요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-01-28-us-bigtech",
+      "date": "2027-01-28",
+      "time": "06:00",
+      "country": "US",
+      "category": "실적",
+      "importance": 2,
+      "title": "미국 빅테크 4분기 실적 발표 시작",
+      "summary": "마이크로소프트·메타·테슬라 등이 보통 이 무렵 실적을 내요. AI 투자 계획에 따라 국내 반도체·전력기기주도 영향을 받아요.",
+      "confirmed": false
+    },
+    {
+      "id": "2027-01-28-kr-semis",
+      "date": "2027-01-28",
+      "country": "KR",
+      "category": "실적",
+      "importance": 2,
+      "title": "SK하이닉스·삼성전자 4분기 확정실적",
+      "summary": "보통 1월 말에 나와요. 사업부별 실적과 올해 메모리 업황 전망이 함께 발표돼요.",
+      "confirmed": false
+    },
+    {
+      "id": "2027-01-29-us-gdp",
+      "date": "2027-01-29",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 2,
+      "title": "미국 4분기 GDP 속보치",
+      "summary": "지난해 4분기 미국 경제 성장률 첫 발표예요. 경기 둔화 여부를 판단하는 핵심 지표예요.",
+      "confirmed": false
+    }
+  ]
+}

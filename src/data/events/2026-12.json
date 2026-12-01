@@ -1,0 +1,253 @@
+{
+  "month": "2026-12",
+  "updatedAt": "2026-12-01T00:00:00+09:00",
+  "events": [
+    {
+      "id": "2026-12-01-kr-export",
+      "date": "2026-12-01",
+      "time": "09:00",
+      "country": "KR",
+      "category": "경제지표",
+      "importance": 2,
+      "title": "11월 수출입동향 발표",
+      "summary": "반도체·자동차 수출 증감이 코스피 대형주 흐름에 바로 반영되는 경우가 많아요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-12-04-us-nfp",
+      "date": "2026-12-04",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 3,
+      "title": "미국 11월 고용보고서",
+      "summary": "비농업 고용과 실업률 결과에 따라 FOMC 직전 금리 기대가 크게 움직일 수 있어요.",
+      "confirmed": false,
+      "forecast": {
+        "metric": "비농업 고용 증감",
+        "consensus": "+15.0만 명",
+        "previous": "+12.1만 명",
+        "source": "시장 컨센서스",
+        "asOf": "2026-12-01",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-12-10-us-cpi",
+      "date": "2026-12-10",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 3,
+      "title": "미국 11월 소비자물가(CPI)",
+      "summary": "물가가 예상보다 높으면 금리 인하 기대가 줄어 성장주 중심으로 흔들릴 수 있어요.",
+      "confirmed": false,
+      "forecast": {
+        "metric": "CPI 전년 대비",
+        "consensus": "2.8%",
+        "previous": "2.9%",
+        "source": "시장 컨센서스",
+        "asOf": "2026-12-01",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-12-10-us-fomc",
+      "date": "2026-12-10",
+      "time": "04:00",
+      "country": "US",
+      "category": "금리",
+      "importance": 3,
+      "title": "FOMC 금리 결정·점도표 발표",
+      "summary": "올해 마지막 FOMC예요. 금리 결정과 함께 내년 금리 경로(점도표)가 나오고, 04:30부터 의장 기자회견이 이어져요.",
+      "confirmed": true,
+      "forecast": {
+        "metric": "기준금리 결정 확률",
+        "probabilities": [
+          {
+            "label": "동결",
+            "percent": 68
+          },
+          {
+            "label": "0.25%p 인하",
+            "percent": 30
+          },
+          {
+            "label": "0.25%p 인상",
+            "percent": 2
+          }
+        ],
+        "source": "CME FedWatch",
+        "asOf": "2026-12-01",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-12-10-kr-witching",
+      "date": "2026-12-10",
+      "time": "15:20",
+      "country": "KR",
+      "category": "만기",
+      "importance": 3,
+      "title": "선물·옵션 동시만기 (네 마녀의 날)",
+      "summary": "주가지수·개별주식 선물과 옵션 만기가 겹쳐요. 장 마감 동시호가에 프로그램 매매가 몰려 변동성이 커질 수 있어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-12-11-kr-kospi200",
+      "date": "2026-12-11",
+      "country": "KR",
+      "category": "지수변경",
+      "importance": 2,
+      "title": "코스피200 정기변경 적용",
+      "summary": "편입·편출 종목은 패시브 자금이 들어오거나 빠지면서 거래량이 크게 늘 수 있어요.",
+      "confirmed": false
+    },
+    {
+      "id": "2026-12-11-us-ppi",
+      "date": "2026-12-11",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 2,
+      "title": "미국 11월 생산자물가(PPI)",
+      "summary": "CPI 다음 날 나오는 물가 지표로, 물가 흐름을 한 번 더 확인하는 자료예요.",
+      "confirmed": false,
+      "forecast": {
+        "metric": "PPI 전월 대비",
+        "consensus": "0.2%",
+        "previous": "0.3%",
+        "source": "시장 컨센서스",
+        "asOf": "2026-12-01",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-12-16-us-retail",
+      "date": "2026-12-16",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 2,
+      "title": "미국 11월 소매판매",
+      "summary": "연말 소비 시즌 성적표예요. 소비 관련주와 경기 기대에 영향을 줘요.",
+      "confirmed": false,
+      "forecast": {
+        "metric": "소매판매 전월 대비",
+        "consensus": "0.4%",
+        "previous": "0.1%",
+        "source": "시장 컨센서스",
+        "asOf": "2026-12-01",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-12-18-global-boj",
+      "date": "2026-12-18",
+      "country": "GLOBAL",
+      "category": "금리",
+      "importance": 2,
+      "title": "일본은행(BOJ) 금리 결정",
+      "summary": "엔화 흐름이 바뀌면 원·달러 환율과 외국인 수급에도 영향을 줄 수 있어요.",
+      "confirmed": false,
+      "forecast": {
+        "metric": "기준금리 결정 확률",
+        "probabilities": [
+          {
+            "label": "동결",
+            "percent": 55
+          },
+          {
+            "label": "0.25%p 인상",
+            "percent": 45
+          }
+        ],
+        "source": "OIS 시장 반영 확률",
+        "asOf": "2026-12-01",
+        "sample": true
+      }
+    },
+    {
+      "id": "2026-12-18-us-witching",
+      "date": "2026-12-18",
+      "time": "23:30",
+      "country": "US",
+      "category": "만기",
+      "importance": 3,
+      "title": "미국 네 마녀의 날 (쿼드러플 위칭)",
+      "summary": "지수·개별주식 선물과 옵션이 동시에 만기돼요. 미국 장 마감 직전 거래량이 연중 최고 수준으로 몰리는 날이에요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-12-18-us-rebalance",
+      "date": "2026-12-18",
+      "country": "US",
+      "category": "지수변경",
+      "importance": 2,
+      "title": "S&P500 분기 리밸런싱·나스닥100 연례 변경",
+      "summary": "만기일 장 마감 기준으로 지수 구성이 바뀌어요. 편입·편출 종목에 매매가 집중돼요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-12-24-us-early-close",
+      "date": "2026-12-25",
+      "time": "03:00",
+      "country": "US",
+      "category": "장운영",
+      "importance": 1,
+      "title": "미국 크리스마스 이브 조기폐장",
+      "summary": "미국 증시가 현지시간 오후 1시(한국시간 25일 03:00)에 일찍 끝나요. 거래가 적어 가격이 튀기 쉬워요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-12-25-kr-holiday",
+      "date": "2026-12-25",
+      "country": "KR",
+      "category": "휴장",
+      "importance": 1,
+      "title": "한국 증시 휴장 (성탄절)",
+      "summary": "유가증권·코스닥 시장 모두 쉬어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-12-25-us-holiday",
+      "date": "2026-12-25",
+      "country": "US",
+      "category": "휴장",
+      "importance": 1,
+      "title": "미국 증시 휴장 (성탄절)",
+      "summary": "뉴욕증권거래소와 나스닥이 쉬어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-12-28-kr-tax-sell",
+      "date": "2026-12-28",
+      "country": "KR",
+      "category": "수급",
+      "importance": 2,
+      "title": "연말 대주주 양도세 회피 매도 마감",
+      "summary": "결제일(T+2)을 감안하면 올해 대주주 판정을 피하려는 개인 매도가 이날까지 몰릴 수 있어요. 개인 비중이 높은 코스닥 종목을 주의하세요.",
+      "confirmed": false
+    },
+    {
+      "id": "2026-12-30-kr-last-day",
+      "date": "2026-12-30",
+      "country": "KR",
+      "category": "장운영",
+      "importance": 1,
+      "title": "한국 증시 폐장일",
+      "summary": "올해 마지막 거래일이에요. 31일은 연말 휴장이에요.",
+      "confirmed": true
+    },
+    {
+      "id": "2026-12-31-kr-holiday",
+      "date": "2026-12-31",
+      "country": "KR",
+      "category": "휴장",
+      "importance": 1,
+      "title": "한국 증시 연말 휴장",
+      "summary": "연말 휴장일이라 한국 시장은 열리지 않아요. 미국 시장은 정상 거래해요.",
+      "confirmed": true
+    }
+  ]
+}
