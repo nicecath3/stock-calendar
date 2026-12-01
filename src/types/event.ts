@@ -1,25 +1,34 @@
+// 아래 배열들은 scripts/validate-events.mjs 가 그대로 읽어서 데이터 검사에 써요.
+// 값을 추가·변경하면 검사 기준도 같이 바뀌어요.
+
 /** 이벤트가 영향을 주는 시장 */
-export type Country = "KR" | "US" | "GLOBAL";
+export const COUNTRIES = ["KR", "US", "GLOBAL"] as const;
+export type Country = (typeof COUNTRIES)[number];
 
 /** 1: 참고, 2: 주의, 3: 큰 변동성 예상 */
 export type Importance = 1 | 2 | 3;
 
-export type EventCategory =
-  | "만기"
-  | "금리"
-  | "경제지표"
-  | "지수변경"
-  | "수급"
-  | "실적"
-  | "정치"
-  /** 정부·금융당국 대책 (증안펀드 등) */
-  | "정책"
-  /** 전시회·컨퍼런스 (CES 등) */
-  | "행사"
-  /** 조기폐장, 폐장일 등 거래 시간 변경 */
-  | "장운영"
-  /** 하루 종일 시장이 열리지 않는 날 */
-  | "휴장";
+/**
+ * 일정 종류
+ * - 정책: 정부·금융당국 대책 (증안펀드 등)
+ * - 행사: 전시회·컨퍼런스 (CES 등)
+ * - 장운영: 조기폐장, 폐장일, 개장 지연 등 거래 시간 변경
+ * - 휴장: 하루 종일 시장이 열리지 않는 날
+ */
+export const EVENT_CATEGORIES = [
+  "만기",
+  "금리",
+  "경제지표",
+  "지수변경",
+  "수급",
+  "실적",
+  "정치",
+  "정책",
+  "행사",
+  "장운영",
+  "휴장",
+] as const;
+export type EventCategory = (typeof EVENT_CATEGORIES)[number];
 
 export interface MarketEvent {
   id: string;
@@ -40,11 +49,14 @@ export interface MarketEvent {
   result?: EventResult;
 }
 
+/** 예상보다 높음 / 예상 수준 / 예상보다 낮음 */
+export const VS_EXPECTATIONS = ["above", "inline", "below"] as const;
+
 export interface EventResult {
   /** 한 줄 결과. 예: "기준금리 0.25%p 인하 (2.25%)" */
   headline: string;
   /** 시장 예상과 비교 */
-  vsExpectation?: "above" | "inline" | "below";
+  vsExpectation?: (typeof VS_EXPECTATIONS)[number];
   /** 시장 반응. 예: "코스피 -1.2%, 나스닥 +0.8%" */
   marketReaction?: string;
   /** 화면 확인용 예시 값이면 true (실제 수집 값이 아님) */

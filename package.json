@@ -3,10 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-data-index.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/generate-data-index.mjs && node scripts/validate-events.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "data:index": "node scripts/generate-data-index.mjs",
+    "data:check": "node scripts/validate-events.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
