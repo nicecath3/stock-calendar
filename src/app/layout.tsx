@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans_KR } from "next/font/google";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
@@ -71,7 +72,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {/* 방문자 수 집계 (Vercel 대시보드 Analytics 탭에서 확인). 배포 환경에서만 기록돼요.
+            본인 방문 제외: 사이트 주소 뒤에 ?analytics=off 를 붙여 한 번 접속 */}
+        <SiteAnalytics />
+      </body>
     </html>
   );
 }
