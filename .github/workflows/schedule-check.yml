@@ -6,8 +6,9 @@ name: Schedule check
 on:
   workflow_dispatch:
   schedule:
-    # 5분마다 (UTC 기준, timezone 설정 없이 가장 단순하게)
-    - cron: "*/5 * * * *"
+    # 매시 7분, 22분, 37분, 52분 (UTC 기준, timezone 설정 없이 가장 단순하게)
+    # 정각(:00)과 30분처럼 예약이 몰리는 시간을 피해요
+    - cron: "7,22,37,52 * * * *"
 
 permissions: {}
 
