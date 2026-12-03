@@ -56,9 +56,10 @@ export function CalendarApp({ initialMonth, today, months }: Props) {
       <footer className="mt-12 border-t border-line pt-5 text-xs leading-relaxed text-ink-soft">
         <p>
           {data.updatedAt ? `마지막 업데이트 ${formatUpdatedAt.format(new Date(data.updatedAt))}. ` : ""}
-          매일 00시(한국시간)에 새 소식을 모아 고쳐요.
+          매일 새벽 0시대(한국시간)에 새 소식을 모아 고쳐요.
         </p>
-        <p className="mt-1">일정은 발표 기관 사정으로 바뀔 수 있어요. 투자 판단은 본인 책임이에요.</p>      </footer>
+        <p className="mt-1">일정은 발표 기관 사정으로 바뀔 수 있어요. 투자 판단은 본인 책임이에요.</p>
+      </footer>
     </main>
   );
 }
