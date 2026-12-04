@@ -1,6 +1,6 @@
 import { COUNTRY_LABEL } from "@/lib/month";
 import type { MarketEvent, MonthEvents } from "@/types/event";
-import { HEAT_BG, HEAT_BORDER } from "./calendar/heat";
+import { HEAT_BG } from "./calendar/heat";
 
 interface Props {
   months: MonthEvents[];
@@ -46,7 +46,7 @@ export function UpcomingStrip({ months, today, onPick }: Props) {
   const events = getUpcoming(months, today);
 
   return (
-    <section aria-labelledby="upcoming-title" className="mb-8 sm:mb-10">
+    <section aria-labelledby="upcoming-title" className="mt-6 sm:mt-8">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="upcoming-title" className="text-base font-bold sm:text-lg">
           다가오는 큰 일정
@@ -69,12 +69,12 @@ export function UpcomingStrip({ months, today, onPick }: Props) {
                 <button
                   type="button"
                   onClick={() => onPick(e.date)}
-                  className={`flex h-full w-full flex-col rounded-lg border border-line border-l-4 bg-surface px-3.5 py-3 text-left hover:bg-paper ${HEAT_BORDER[e.importance]}`}
+                  className="flex h-full w-full flex-col rounded-lg border border-line bg-surface px-3.5 py-3 text-left hover:bg-paper"
                 >
                   <span className="flex items-center justify-between gap-2">
                     <span
                       className={`rounded px-1.5 py-0.5 font-display text-sm font-semibold leading-none ${
-                        diff <= 1 ? `${HEAT_BG[e.importance]} text-paper` : "bg-paper text-ink"
+                        diff <= 1 ? "bg-ink text-surface" : "bg-paper text-ink"
                       }`}
                     >
                       {dDayLabel(diff)}
@@ -84,7 +84,8 @@ export function UpcomingStrip({ months, today, onPick }: Props) {
                     </span>
                   </span>
                   <span className="mt-2 line-clamp-2 text-sm font-bold leading-snug">{e.title}</span>
-                  <span className="mt-auto pt-2 text-xs text-ink-soft">
+                  <span className="mt-auto flex items-center gap-1.5 pt-2 text-xs text-ink-soft">
+                    <span className={`h-2 w-2 shrink-0 rounded-full ${HEAT_BG[e.importance]}`} aria-hidden />
                     {COUNTRY_LABEL[e.country]} {e.category}
                     {!e.confirmed && " (예상)"}
                   </span>

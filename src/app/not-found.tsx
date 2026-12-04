@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "페이지를 찾을 수 없어요",
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
+    <>
+    <SiteHeader />
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-start justify-center px-4 py-20 sm:px-6">
       <p className="font-display text-6xl font-semibold text-ink-soft">404</p>
       <h1 className="mt-4 text-2xl font-bold">페이지를 찾을 수 없어요</h1>
@@ -21,5 +24,6 @@ export default function NotFound() {
         캘린더로 가기
       </Link>
     </main>
+    </>
   );
 }

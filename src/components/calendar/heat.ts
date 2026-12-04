@@ -6,11 +6,6 @@ export const HEAT_BG: Record<Importance, string> = {
   3: "bg-heat-3",
 };
 
-export const HEAT_BORDER: Record<Importance, string> = {
-  1: "border-heat-1",
-  2: "border-heat-2",
-  3: "border-heat-3",
-};
 
 export function maxImportance(events: MarketEvent[]): Importance | null {
   if (events.length === 0) return null;

@@ -1,7 +1,7 @@
 import { COUNTRY_LABEL, IMPORTANCE_LABEL } from "@/lib/month";
 import type { EventCategory, MarketEvent } from "@/types/event";
 import { ForecastBox } from "./ForecastBox";
-import { HEAT_BG, HEAT_BORDER } from "./heat";
+import { HEAT_BG } from "./heat";
 import { ResultBox } from "./ResultBox";
 import { TermChips } from "./TermChips";
 
@@ -46,7 +46,7 @@ export function DayDetail({ date, events, today }: Props) {
           {events.map((e) => (
             <li
               key={e.id}
-              className={`shrink-0 rounded-lg border border-line border-l-4 bg-surface px-4 py-3.5 ${HEAT_BORDER[e.importance]}`}
+              className="shrink-0 rounded-lg border border-line bg-surface px-4 py-3.5"
             >
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-soft">
                 <span className="font-display text-sm font-semibold text-ink">{e.time ?? "종일"}</span>

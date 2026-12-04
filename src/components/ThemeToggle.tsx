@@ -30,7 +30,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={next === "light" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기"}
       title={next === "light" ? "라이트 모드" : "다크 모드"}
-      className="flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-line bg-surface text-ink-soft hover:text-ink"
+      className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-soft hover:bg-surface hover:text-ink"
     >
       {theme === "dark" ? (
         // 해: 누르면 라이트 모드

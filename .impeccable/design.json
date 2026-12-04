@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "name": "증시 캘린더",
+  "northStar": "트레이딩 데스크의 일정 수첩",
+  "colorMeta": {
+    "light": { "paper": "#eceff2", "surface": "#ffffff", "ink": "#14202e", "ink-soft": "#5b6877", "line": "#d3d9e0", "heat-1": "#a7b1bc", "heat-2": "#f0a830", "heat-3": "#e2531b" },
+    "dark": { "paper": "#0f1721", "surface": "#172230", "ink": "#e4e9ef", "ink-soft": "#8e9bab", "line": "#273444", "heat-1": "#5f6c7b", "heat-2": "#f2b544", "heat-3": "#f2683a" },
+    "roles": { "heat-1": "중요도 1 참고", "heat-2": "중요도 2 주의", "heat-3": "중요도 3 변동성 큼" }
+  },
+  "components": [
+    { "name": "segmented-filter", "html": "<div class=\"ds-filter\"><button aria-pressed=\"true\">전체</button><button>한국</button><button>미국</button></div>", "css": ".ds-filter{display:flex;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.ds-filter button{padding:6px 14px;border-radius:6px;color:var(--ink-soft)}.ds-filter [aria-pressed=true]{background:var(--ink);color:var(--surface)}" },
+    { "name": "event-card", "html": "<article class=\"ds-card\"><h3>FOMC 금리 결정</h3><p>미국 기준금리 발표</p></article>", "css": ".ds-card{padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--heat-3);border-radius:8px;background:var(--surface)}" },
+    { "name": "term-chip", "html": "<button class=\"ds-chip\">네 마녀의 날</button>", "css": ".ds-chip{padding:4px 10px;border:1px solid var(--line);border-radius:9999px;background:var(--paper);font-size:12px}" }
+  ],
+  "narrative": "회색 수첩 바탕 위에 흰 종이를 올린 평평한 화면. 색은 변동성 표시에만 쓰고, 숫자는 Barlow Condensed, 글은 IBM Plex Sans KR."
+}

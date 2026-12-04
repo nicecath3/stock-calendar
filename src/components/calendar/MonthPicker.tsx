@@ -18,6 +18,8 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
   const [open, setOpen] = useState(false);
   const [viewYear, setViewYear] = useState(Number(month.slice(0, 4)));
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const year = Number(month.slice(0, 4));
   const monthNumber = Number(month.slice(5));
@@ -33,8 +35,15 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      triggerRef.current?.focus();
     };
+    // 열리면 지금 달(없으면 첫 버튼)로 포커스를 옮겨요
+    const first =
+      dialogRef.current?.querySelector<HTMLElement>("[aria-current]") ??
+      dialogRef.current?.querySelector<HTMLElement>("button:not(:disabled)");
+    first?.focus();
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -50,8 +59,9 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
 
   return (
     <div ref={rootRef} className="relative">
-      <h1>
+      <h1 className="text-xl sm:text-2xl">
         <button
+          ref={triggerRef}
           type="button"
           onClick={toggle}
           aria-expanded={open}
@@ -86,8 +96,15 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
 
       {open && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-label="달 선택"
+          // Tab 으로 창 밖에 나가면 닫아요
+          onBlur={(e) => {
+            // (창 안의 빈 곳을 누른 경우 relatedTarget 이 없어서 그대로 둬요)
+            const next = e.relatedTarget as Node | null;
+            if (next && !rootRef.current?.contains(next)) setOpen(false);
+          }}
           className="absolute left-0 top-full z-30 mt-3 w-[17.5rem] rounded-xl border border-line bg-surface p-4 shadow-xl shadow-black/20"
         >
           <div className="flex items-center justify-between">

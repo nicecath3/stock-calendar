@@ -20,7 +20,6 @@ export function VolatilityStrip({
   month,
   monthNumber,
   daysInMonth,
-  firstWeekday,
   eventsByDate,
   activeDate,
   today,
@@ -44,7 +43,7 @@ export function VolatilityStrip({
         </ul>
       </div>
 
-      <div className="mt-3 flex h-32 items-end pt-6 sm:h-40 gap-[2px] border-b-2 border-ink sm:gap-1">
+      <div className="mt-3 flex h-24 items-end pt-6 sm:h-40 gap-[2px] border-b-2 border-ink sm:gap-1">
         {days.map((day) => {
           const date = toDateKey(month, day);
           const events = eventsByDate.get(date) ?? [];
@@ -59,11 +58,13 @@ export function VolatilityStrip({
               key={day}
               type="button"
               onClick={() => onSelect(date)}
+              // 캘린더가 같은 일을 해서 키보드 Tab 에서는 빼요 (마우스·터치용 지름길)
+              tabIndex={-1}
               aria-pressed={selected}
               aria-label={`${monthNumber}월 ${day}일, 일정 ${events.length}개${level ? `, ${IMPORTANCE_LABEL[level]}` : ""}${closed ? ", 휴장" : ""}`}
               className={`group relative flex h-full min-w-0 flex-1 flex-col justify-end rounded-t-sm ${
-                selected ? "bg-ink/10" : "hover:bg-ink/5"
-              } ${closed ? "closed-hatch" : ""}`}
+                selected ? "bg-ink/5 ring-1 ring-inset ring-ink/60" : "hover:bg-ink/5"
+              } ${closed ? "closed-day" : ""}`}
             >
               {level && (
                 <span
@@ -72,7 +73,7 @@ export function VolatilityStrip({
                 />
               )}
               {date === today && (
-                <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-1 py-px text-[10px] font-medium leading-tight text-surface sm:text-[11px]">
+                <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-1 py-px text-[11px] font-medium leading-tight text-surface">
                   오늘
                 </span>
               )}
@@ -83,14 +84,12 @@ export function VolatilityStrip({
 
       <div className="mt-1.5 flex gap-[2px] sm:gap-1" aria-hidden>
         {days.map((day) => {
-          const weekday = (firstWeekday + day - 1) % 7;
-          const weekend = weekday === 0 || weekday === 6;
           const date = toDateKey(month, day);
           return (
             <span
               key={day}
               className={`min-w-0 flex-1 text-center font-display text-[11px] leading-none sm:text-xs ${
-                date === activeDate ? "font-semibold text-ink" : weekend ? "text-ink-soft/60" : "text-ink-soft"
+                date === activeDate ? "font-semibold text-ink" : "text-ink-soft"
               } ${LABELED_DAYS.has(day) || day === daysInMonth || date === activeDate ? "" : "invisible sm:visible"}`}
             >
               {day}

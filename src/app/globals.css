@@ -18,7 +18,7 @@
   --heat-1: #a7b1bc;
   --heat-2: #f0a830;
   --heat-3: #e2531b;
-  --hatch: rgb(20 32 46 / 0.07);
+  --closed: rgb(20 32 46 / 0.08);
 }
 
 /* 다크 모드 */
@@ -32,7 +32,7 @@
   --heat-1: #5f6c7b;
   --heat-2: #f2b544;
   --heat-3: #f2683a;
-  --hatch: rgb(228 233 239 / 0.16);
+  --closed: rgb(228 233 239 / 0.07);
 }
 
 @theme inline {
@@ -64,13 +64,11 @@ body {
   word-break: keep-all;
 }
 
-/* 휴장일: 거래가 없는 날을 사선으로 표시 */
-.closed-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 6px,
-    var(--hatch) 6px 7.5px
-  );
+/* 휴장일: 거래가 없는 날은 옅은 회색 바탕 (선택·hover 색이 위에 덮이도록 components 층) */
+@layer components {
+  .closed-day {
+    background-color: var(--closed);
+  }
 }
 
 :focus-visible {

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MonthCalendar } from "@/components/calendar/MonthCalendar";
+import { SiteHeader } from "@/components/SiteHeader";
 import { UpcomingStrip } from "@/components/UpcomingStrip";
 import type { MonthEvents } from "@/types/event";
 
@@ -41,17 +42,20 @@ export function CalendarApp({ initialMonth, today, months }: Props) {
     setView((v) => ({ month: date.slice(0, 7), focusDate: date, seq: v.seq + 1 }));
 
   return (
+    <>
+    <SiteHeader />
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
-      <UpcomingStrip months={months} today={today} onPick={jumpTo} />
-
       {/* 달이 바뀌거나 카드로 이동하면 선택한 날짜·필터를 새로 시작 */}
       <MonthCalendar
         key={`${month}:${view.seq}`}
         data={data}
         availableMonths={availableMonths}
+        today={today}
         initialDate={view.focusDate}
         onMonthChange={(m) => setView((v) => ({ month: m, seq: v.seq + 1 }))}
-      />
+      >
+        <UpcomingStrip months={months} today={today} onPick={jumpTo} />
+      </MonthCalendar>
 
       <footer className="mt-12 border-t border-line pt-5 text-xs leading-relaxed text-ink-soft">
         <p>
@@ -61,5 +65,6 @@ export function CalendarApp({ initialMonth, today, months }: Props) {
         <p className="mt-1">일정은 발표 기관 사정으로 바뀔 수 있어요. 투자 판단은 본인 책임이에요.</p>
       </footer>
     </main>
+    </>
   );
 }

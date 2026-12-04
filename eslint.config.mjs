@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Claude Code 스킬·도구 파일 (외부에서 설치한 파일이라 우리 코드 검사에서 뺌)
+    ".claude/**",
+    ".impeccable/**",
   ]),
 ]);
 

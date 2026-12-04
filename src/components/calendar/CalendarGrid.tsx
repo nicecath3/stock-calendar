@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { COUNTRY_LABEL, IMPORTANCE_LABEL, toDateKey } from "@/lib/month";
 import type { MarketEvent } from "@/types/event";
 import { HEAT_BG, isClosedDay, maxImportance } from "./heat";
@@ -14,6 +15,16 @@ interface Props {
 }
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+/** 화살표 키로 움직일 날 수 (Home/End 는 달의 처음/끝) */
+const ARROW_STEP: Record<string, number> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -7,
+  ArrowDown: 7,
+  Home: 0,
+  End: 0,
+};
 
 /** 휴장 국가에 따라 "한국 휴장" / "미국 휴장" / "한미 휴장" */
 function getClosedLabel(events: MarketEvent[]): string | null {
@@ -48,6 +59,15 @@ export function CalendarGrid({
   ];
   while (cells.length % 7 !== 0) cells.push(null);
 
+  // 화살표 키로 날짜를 옮기면, 다시 그려진 뒤 새 날짜로 포커스를 옮겨요
+  const gridRef = useRef<HTMLDivElement>(null);
+  const movedByKey = useRef(false);
+  useEffect(() => {
+    if (!movedByKey.current) return;
+    movedByKey.current = false;
+    gridRef.current?.querySelector<HTMLButtonElement>(`[data-date="${activeDate}"]`)?.focus();
+  }, [activeDate]);
+
   return (
     <section aria-label={`${monthNumber}월 달력`} className="overflow-hidden rounded-lg border border-line bg-surface">
       <div className="grid grid-cols-7 border-b border-line text-center text-xs font-medium text-ink-soft">
@@ -58,7 +78,7 @@ export function CalendarGrid({
         ))}
       </div>
 
-      <div className="grid grid-cols-7">
+      <div ref={gridRef} className="grid grid-cols-7">
         {cells.map((day, i) => {
           const edge = `${i % 7 !== 6 ? "border-r" : ""} ${i < cells.length - 7 ? "border-b" : ""} border-line`;
           if (day === null) {
@@ -79,11 +99,24 @@ export function CalendarGrid({
             <button
               key={date}
               type="button"
+              data-date={date}
+              // 키보드: 선택한 날짜 하나만 Tab 으로 들어오고, 나머지는 화살표로 이동
+              tabIndex={selected ? 0 : -1}
               onClick={() => onSelect(date)}
+              onKeyDown={(e) => {
+                const step = ARROW_STEP[e.key];
+                if (step === undefined) return;
+                e.preventDefault();
+                const next =
+                  e.key === "Home" ? 1 : e.key === "End" ? daysInMonth : Math.min(daysInMonth, Math.max(1, day + step));
+                if (next === day) return;
+                movedByKey.current = true;
+                onSelect(toDateKey(month, next));
+              }}
               aria-pressed={selected}
               aria-label={`${monthNumber}월 ${day}일${isToday ? ", 오늘" : ""}, 일정 ${events.length}개${level ? `, ${IMPORTANCE_LABEL[level]}` : ""}`}
               className={`relative flex min-h-14 min-w-0 flex-col items-stretch p-1 text-left sm:min-h-28 sm:p-2 ${edge} ${
-                closed ? "closed-hatch" : ""
+                closed ? "closed-day" : ""
               } ${selected ? "z-10 outline-2 -outline-offset-2 outline-ink" : "hover:bg-paper/60"}`}
             >
               <span className="flex items-center justify-between gap-1">
@@ -103,7 +136,7 @@ export function CalendarGrid({
 
               {/* 모바일: 날짜 아래 작게 휴장 국가 표시 */}
               {closedLabel && (
-                <span className="mt-0.5 whitespace-nowrap text-center text-[9px] font-medium leading-tight tracking-tight text-ink-soft sm:hidden">
+                <span className="mt-0.5 whitespace-nowrap text-center text-[11px] font-medium leading-tight tracking-tighter text-ink-soft sm:hidden">
                   {closedLabel}
                 </span>
               )}

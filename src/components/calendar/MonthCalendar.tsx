@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { getMonthInfo, todayInKorea } from "@/lib/month";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { getMonthInfo } from "@/lib/month";
 import type { MarketEvent, MonthEvents } from "@/types/event";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { CalendarGrid } from "./CalendarGrid";
 import { DayDetail } from "./DayDetail";
 import { MonthPicker } from "./MonthPicker";
@@ -18,19 +16,21 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "US", label: "미국" },
 ];
 
-const noopSubscribe = () => () => {};
-
 interface MonthCalendarProps {
   data: MonthEvents;
   /** 소식이 있는 달 (YYYY-MM) */
   availableMonths: string[];
+  /** 오늘 (한국시간, YYYY-MM-DD). 서버가 접속 시점에 계산해서 넘겨줘요. */
+  today: string;
+  /** 월 제목 바로 아래에 넣을 내용 ("다가오는 큰 일정") */
+  children?: ReactNode;
   /** 처음 선택해 둘 날짜 ("다가오는 큰 일정"에서 넘어온 경우) */
   initialDate?: string;
   /** 캘린더에서 다른 달을 골랐을 때 */
   onMonthChange: (month: string) => void;
 }
 
-export function MonthCalendar({ data, availableMonths, initialDate, onMonthChange }: MonthCalendarProps) {
+export function MonthCalendar({ data, availableMonths, today, initialDate, onMonthChange, children }: MonthCalendarProps) {
   const { month: monthNumber, daysInMonth, firstWeekday } = getMonthInfo(data.month);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [selected, setSelected] = useState<string | null>(initialDate ?? null);
@@ -43,9 +43,6 @@ export function MonthCalendar({ data, availableMonths, initialDate, onMonthChang
     detailRef.current?.scrollIntoView({ behavior: "smooth", block: mobile ? "start" : "center" });
   }, [initialDate]);
 
-  // 서버에서는 '오늘'을 알 수 없으므로 브라우저에서만 계산해요.
-  const today = useSyncExternalStore(noopSubscribe, todayInKorea, () => null);
-
   const eventsByDate = useMemo(() => {
     const map = new Map<string, MarketEvent[]>();
     for (const e of data.events) {
@@ -57,7 +54,8 @@ export function MonthCalendar({ data, availableMonths, initialDate, onMonthChang
     return map;
   }, [data.events, filter]);
 
-  const fallbackDate = today?.startsWith(data.month) ? today : (data.events[0]?.date ?? `${data.month}-01`);
+  // 서버와 브라우저가 같은 '오늘'을 쓰므로 첫 화면부터 오늘 날짜가 선택돼요 (깜빡임 없음)
+  const fallbackDate = today.startsWith(data.month) ? today : (data.events[0]?.date ?? `${data.month}-01`);
   const activeDate = selected ?? fallbackDate;
 
   const handleSelect = (date: string) => {
@@ -84,7 +82,6 @@ export function MonthCalendar({ data, availableMonths, initialDate, onMonthChang
       <header className="flex flex-wrap items-end justify-between gap-4">
         <MonthPicker month={data.month} availableMonths={availableMonths} onSelect={onMonthChange} />
 
-        <div className="flex items-center gap-2">
         <div role="group" aria-label="시장 선택" className="flex rounded-lg border border-line bg-surface p-1">
           {FILTERS.map((f) => (
             <button
@@ -100,22 +97,9 @@ export function MonthCalendar({ data, availableMonths, initialDate, onMonthChang
             </button>
           ))}
         </div>
-        <Link
-          href="/terms"
-          title="주식 용어 사전"
-          className="flex h-[42px] items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-ink-soft hover:text-ink"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z" />
-            <path d="M8 7h8M8 11h6" />
-          </svg>
-          <span>
-            용어<span className="hidden sm:inline"> 사전</span>
-          </span>
-        </Link>
-        <ThemeToggle />
-        </div>
       </header>
+
+      {children}
 
       <VolatilityStrip {...shared} />
 

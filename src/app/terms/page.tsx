@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { SiteHeader } from "@/components/SiteHeader";
 import { GLOSSARY } from "@/data/glossary";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -46,17 +45,12 @@ const jsonLd = {
 
 export default function TermsPage() {
   return (
+    <>
+    <SiteHeader />
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="flex items-center justify-between gap-4">
-        <Link href="/" className="text-sm font-medium text-ink-soft underline underline-offset-4 hover:text-ink">
-          캘린더로 돌아가기
-        </Link>
-        <ThemeToggle />
-      </div>
-
-      <h1 className="mt-8 text-3xl font-bold sm:text-4xl">주식 용어 사전</h1>
+      <h1 className="text-3xl font-bold sm:text-4xl">주식 용어 사전</h1>
       <p className="mt-3 max-w-prose text-sm leading-relaxed text-ink-soft sm:text-base">
         증시 일정에 자주 나오는 용어를 쉽게 풀었어요. 캘린더 상세에서 용어를 누르면 이 페이지의 설명으로 이어져요.
       </p>
@@ -87,5 +81,6 @@ export default function TermsPage() {
         ))}
       </dl>
     </main>
+    </>
   );
 }
