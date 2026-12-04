@@ -28,7 +28,7 @@ FOMC, CPI, 선물·옵션 만기 같은 일정이 시장을 흔든다는 걸 이
 
 ## Operating Context
 
-- 매일 한국시간 00:17(예비 03:17)에 GitHub Actions에서 Claude가 웹을 검색해 전날 소식·결과와 이번 달·다음 달 일정을 갱신하고, 커밋하면 Vercel이 다시 배포한다.
+- 매일 한국시간 23:00(예비 23:45)에 GitHub Actions에서 Claude가 웹을 검색해 전날 소식·결과와 이번 달·다음 달 일정을 갱신하고, 커밋하면 Vercel이 다시 배포한다.
 - 데이터는 월별 JSON 파일(`src/data/events/YYYY-MM.json`)이 원본이며, 형식은 `src/types/event.ts`가 정한다. 데이터 검사 스크립트(`scripts/validate-events.mjs`)를 통과해야 반영된다.
 - 배포 주소: https://kgrstock.vercel.app (Vercel). 방문 집계는 Vercel Analytics.
 - 사용자는 접속하면 그날(한국시간)이 속한 달을 보고, 다른 달은 화면 안의 년·월 선택으로 이동한다. 주소(URL)로 달을 관리하지 않는다.

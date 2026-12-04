@@ -32,7 +32,7 @@
 - **접근성** — 캘린더는 화살표·Home/End 키로 날짜 이동, 월 선택 창 포커스 관리, 글자 대비 WCAG AA 기준 충족
 - **SEO** — 메타데이터·대표 주소(canonical), sitemap.xml, robots.txt, 구조화 데이터(JSON-LD), 네이버·구글 소유 확인 코드 연동
 - **공유 미리보기 이미지 · 아이콘** — `next/og`로 빌드 시 OG 이미지와 사이트 아이콘 생성
-- **자동 업데이트** — 매일 00:17(KST) GitHub Actions에서 Claude가 데이터를 조사·수정 후 커밋, Vercel 자동 재배포
+- **자동 업데이트** — 매일 밤 23:00(KST) GitHub Actions에서 Claude가 데이터를 조사·수정 후 커밋, Vercel 자동 재배포
 
 ---
 
@@ -99,7 +99,7 @@ scripts/
 └── update-events-prompt.md     # 자동 업데이트 때 Claude에게 주는 지시문
 
 .github/workflows/
-└── update-events.yml           # 매일 00:17(KST) 자동 업데이트 작업
+└── update-events.yml           # 매일 23:00(KST) 자동 업데이트 작업
 
 PRODUCT.md                      # 누구를 위한 서비스인지, 지키는 원칙
 DESIGN.md                       # 디자인 규칙 (색, 글꼴, 컴포넌트, 하지 말 것)
@@ -144,7 +144,7 @@ npm run data:check
 | `CLAUDE_CODE_OAUTH_TOKEN` | Claude 구독(Pro/Max) 토큰. 터미널에서 `claude setup-token`으로 발급 |
 | `ANTHROPIC_API_KEY` | Anthropic API 키 (사용량만큼 과금) |
 
-등록 후 **Actions → 증시 일정 업데이트 → Run workflow**를 한 번 실행하면 첫 전체 조사(backfill)가 진행되고, 이후에는 매일 00:17(KST)에 자동으로 실행됩니다 (03:17 예비 실행).
+등록 후 **Actions → 증시 일정 업데이트 → Run workflow**를 한 번 실행하면 첫 전체 조사(backfill)가 진행되고, 이후에는 매일 23:00(KST)에 자동으로 실행됩니다 (23:45 예비 실행).
 
 ### 5. 검색엔진 등록 (선택)
 
@@ -244,7 +244,7 @@ PC에서는 상세 영역을 `absolute`로 띄워 **그리드 높이 계산에�
 ### 자동 업데이트
 - **backfill (처음 한 번)** — 지정한 달 전체를 다시 조사하고, 끝나면 `.backfill-done` 파일을 남깁니다.
 - **daily (매일)** — 전날 소식·결과와 이번 달·다음 달 일정만 조사합니다.
-  - GitHub 예약 실행: 한국시간 00:17에 실행하고, 03:17은 그날 00:17 실행이 성공했으면 건너뛰는 예비 실행입니다. GitHub가 정각(:00)에는 예약이 몰려 늦어지거나 빠질 수 있다고 안내해서 정각을 피했고, `timezone: "Asia/Seoul"`로 한국시간 그대로 적었습니다.
+  - GitHub 예약 실행: 한국시간 23:00에 실행하고, 23:45는 23:00 실행이 성공했으면 건너뛰는 예비 실행입니다. 밤 9시 이후 실행은 다음 날 기준으로 계산해서, 그날 하루를 "전날"로 보고 결과를 모읍니다. GitHub 예약은 늦게 시작하거나 빠질 수 있어서 예비 실행을 두었고, `timezone: "Asia/Seoul"`로 한국시간 그대로 적었습니다.
   - Actions 실행 요약에 예약 실행인지 직접 실행인지와 실행·건너뜀 여부가 남습니다.
 - Claude에게는 웹 검색과 데이터 파일 편집, 검사 스크립트 실행만 허용하고, 1회 실행 비용 상한(backfill $5, daily $2)을 둡니다.
 - 데이터 검사나 빌드가 실패하면 커밋하지 않아 사이트에는 영향이 없습니다.
