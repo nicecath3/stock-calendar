@@ -1,6 +1,6 @@
 {
   "month": "2027-01",
-  "updatedAt": "2026-12-01T00:00:00+09:00",
+  "updatedAt": "2026-12-07T00:48:13+09:00",
   "events": [
     {
       "id": "2027-01-01-kr-holiday",
@@ -75,7 +75,7 @@
       "importance": 3,
       "title": "미국 12월 고용보고서",
       "summary": "새해 첫 고용 지표예요. 1월 FOMC를 앞두고 금리 기대를 크게 바꿀 수 있어요.",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "2027-01-13-us-cpi",
@@ -86,7 +86,7 @@
       "importance": 3,
       "title": "미국 12월 소비자물가(CPI)",
       "summary": "물가가 예상보다 높으면 금리 인하 기대가 줄어 성장주 중심으로 흔들릴 수 있어요.",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "2027-01-14-kr-bok",
