@@ -164,27 +164,6 @@
       "confirmed": true
     },
     {
-      "id": "2027-01-28-us-bigtech",
-      "date": "2027-01-28",
-      "time": "06:00",
-      "country": "US",
-      "category": "실적",
-      "importance": 2,
-      "title": "미국 빅테크 4분기 실적 발표 시작",
-      "summary": "마이크로소프트·메타·테슬라 등이 보통 이 무렵 실적을 내요. AI 투자 계획에 따라 국내 반도체·전력기기주도 영향을 받아요.",
-      "confirmed": false
-    },
-    {
-      "id": "2027-01-28-kr-semis",
-      "date": "2027-01-28",
-      "country": "KR",
-      "category": "실적",
-      "importance": 2,
-      "title": "SK하이닉스·삼성전자 4분기 확정실적",
-      "summary": "보통 1월 말에 나와요. 사업부별 실적과 올해 메모리 업황 전망이 함께 발표돼요.",
-      "confirmed": false
-    },
-    {
       "id": "2027-01-29-us-gdp",
       "date": "2027-01-29",
       "time": "22:30",
