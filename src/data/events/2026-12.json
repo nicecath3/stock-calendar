@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-06T08:59:08+09:00",
+  "updatedAt": "2026-12-07T00:13:37+09:00",
   "events": [
     {
       "id": "2026-12-01-kr-export",
@@ -34,6 +34,21 @@
       }
     },
     {
+      "id": "2026-12-04-kr-selloff",
+      "date": "2026-12-04",
+      "country": "KR",
+      "category": "수급",
+      "importance": 3,
+      "title": "코스피·코스닥 5%대 급락, 매도 사이드카 발동",
+      "summary": "6거래일 연속 상승 뒤 AI 수익화 우려와 차익실현 매물이 겹쳐 양대 시장이 함께 급락했고, 오후에 코스닥·코스피 매도 사이드카가 발동됐어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "코스피 5,241.55(-5.01%), 코스닥 711.39(-5.92%) 마감",
+        "vsExpectation": "below",
+        "marketReaction": "외국인이 코스피에서 약 1조 3,378억 원 순매도했어요. 삼성전자 -6.07%, SK하이닉스 -6.28%. 오픈AI 11월 매출이 내부 목표를 밑돌았다는 소식이 AI 투자심리를 눌렀어요."
+      }
+    },
+    {
       "id": "2026-12-04-us-nfp",
       "date": "2026-12-04",
       "time": "22:30",
@@ -41,7 +56,7 @@
       "category": "경제지표",
       "importance": 3,
       "title": "미국 11월 고용보고서",
-      "summary": "비농업 고용과 실업률 결과에 따라 FOMC 직전 금리 인상 기대가 크게 움직일 수 있어요.",
+      "summary": "비농업 고용과 실업률 결과에 따라 FOMC 직전 금리 경로 기대가 크게 움직일 수 있어요.",
       "confirmed": true,
       "forecast": {
         "metric": "11월 비농업 고용 증감",
@@ -76,22 +91,22 @@
       "category": "금리",
       "importance": 3,
       "title": "FOMC 금리 결정·점도표 발표 (12/8~9 현지)",
-      "summary": "올해 마지막 FOMC예요. 시장은 0.25%p 인상을 거의 다 반영하고 있어요. 금리 결정과 함께 내년 금리 경로(점도표)가 나오고 의장 기자회견이 이어져요.",
+      "summary": "올해 마지막 FOMC예요. 금리 결정과 함께 내년 금리 경로(점도표)가 나오고 의장 기자회견이 이어져요.",
       "confirmed": true,
       "forecast": {
         "metric": "기준금리 결정 확률",
         "probabilities": [
           {
             "label": "0.25%p 인상",
-            "percent": 86
+            "percent": 94.6
           },
           {
             "label": "0.5%p 인상",
-            "percent": 14
+            "percent": 5.4
           }
         ],
-        "source": "CME FedWatch (10월 CPI 발표 직후 기준)",
-        "asOf": "2026-11-10"
+        "source": "CME FedWatch",
+        "asOf": "2026-12-04"
       }
     },
     {
@@ -126,15 +141,15 @@
       "confirmed": true
     },
     {
-      "id": "2026-12-11-us-ppi",
-      "date": "2026-12-11",
+      "id": "2026-12-15-us-ppi",
+      "date": "2026-12-15",
       "time": "22:30",
       "country": "US",
       "category": "경제지표",
       "importance": 2,
       "title": "미국 11월 생산자물가(PPI)",
-      "summary": "CPI 다음 날 나오는 물가 지표로, 물가 흐름을 한 번 더 확인하는 자료예요.",
-      "confirmed": false
+      "summary": "CPI 이후 나오는 물가 지표로, 물가 흐름을 한 번 더 확인하는 자료예요.",
+      "confirmed": true
     },
     {
       "id": "2026-12-16-us-retail",
@@ -145,7 +160,7 @@
       "importance": 2,
       "title": "미국 11월 소매판매",
       "summary": "연말 소비 시즌 성적표예요. 소비 관련주와 경기 기대에 영향을 줘요.",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "2026-12-18-global-boj",
@@ -154,8 +169,8 @@
       "category": "금리",
       "importance": 2,
       "title": "일본은행(BOJ) 금리 결정",
-      "summary": "12월 17~18일 회의 결과예요. 로이터 설문(10월)에서 이코노미스트 86%가 1.50%로의 인상을 예상했어요. 엔화 흐름이 바뀌면 원·달러 환율과 외국인 수급에도 영향을 줄 수 있어요.",
-      "confirmed": false
+      "summary": "12월 17~18일 회의 결과예요. 엔화 흐름이 바뀌면 원·달러 환율과 외국인 수급에도 영향을 줄 수 있어요.",
+      "confirmed": true
     },
     {
       "id": "2026-12-18-us-witching",
@@ -181,12 +196,13 @@
     {
       "id": "2026-12-18-us-mu",
       "date": "2026-12-18",
+      "time": "06:30",
       "country": "US",
       "category": "실적",
       "importance": 2,
       "title": "마이크론 1분기(회계연도) 실적 발표",
-      "summary": "미국 장 마감 후(한국시간 새벽) 발표 예정이에요. 메모리 반도체 업황을 가장 먼저 보여 주는 실적이라 SK하이닉스·삼성전자 주가에 영향이 커요.",
-      "confirmed": false
+      "summary": "미국 현지 12월 17일 장 마감 후 발표해요. 메모리 반도체 업황을 가장 먼저 보여 주는 실적이라 SK하이닉스·삼성전자 주가에 영향이 커요.",
+      "confirmed": true
     },
     {
       "id": "2026-12-24-us-early-close",
