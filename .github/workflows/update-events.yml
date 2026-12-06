@@ -35,13 +35,14 @@ jobs:
       BACKFILL_MONTHS: "2026-11 2026-12 2027-01"
       # 이 파일이 있으면 backfill 이 끝난 것으로 보고 daily 로 돌아요
       BACKFILL_MARKER: src/data/events/.backfill-done
-      # 예약 실행이 마지막으로 성공한 날짜(한국시간). 06:00 예비 실행이 같은 날 또 돌지 않게 해요.
+      # 예약 실행이 마지막으로 성공한 날짜(한국시간). 23:45 예비 실행이 같은 날 또 돌지 않게 해요.
       # 직접 실행은 이 기록을 남기지도, 보지도 않아요.
       GITHUB_SCHEDULE_MARKER: src/data/events/.last-github-schedule
       CLAUDE_MODEL: claude-sonnet-5-5
-      # 한 번 실행에 쓸 수 있는 최대 비용(달러). API 키를 쓸 때 과금이 넘치지 않게 막아요.
-      MAX_BUDGET_BACKFILL_USD: "5"
-      MAX_BUDGET_DAILY_USD: "2"
+      # 한 번 실행에 쓸 수 있는 최대 비용(달러). 여기에 닿으면 클로드가 하던 일을 멈추고, 이 실행은 실패로 표시돼요.
+      # 구독 토큰을 쓰면 실제 결제가 아니라 계산상 금액이라, 일을 끝까지 할 만큼 넉넉히 둬요.
+      MAX_BUDGET_BACKFILL_USD: "10"
+      MAX_BUDGET_DAILY_USD: "5"
 
     steps:
       - uses: actions/checkout@v5
@@ -168,18 +169,63 @@ jobs:
             claude --version
           fi
 
-          # 웹 검색·읽기, 데이터 파일 편집, 검사 스크립트 실행만 허용해요
-          LOG="$RUNNER_TEMP/claude.log"
-          if ! claude -p "$(cat "$RUNNER_TEMP/prompt.md")" \
+          # 웹 검색·읽기, 데이터 파일 편집, 검사 스크립트 실행만 허용해요.
+          # 결과를 JSON 으로 받아서, 끝까지 했는지(비용 상한에 걸리지 않았는지) 확인해요.
+          OUT="$RUNNER_TEMP/claude.json"
+          ERR="$RUNNER_TEMP/claude.err"
+          echo "클로드 실행 중… (비용 상한 \$$BUDGET, 끝나면 요약을 보여줘요)"
+          set +e
+          claude -p "$(cat "$RUNNER_TEMP/prompt.md")" \
             --model "$CLAUDE_MODEL" \
             --max-budget-usd "$BUDGET" \
+            --output-format json \
             --allowedTools "WebSearch,WebFetch,Read,Glob,Grep,Edit,Write,Bash(node scripts/validate-events.mjs:*)" \
-            2>&1 | tee "$LOG"; then
-            # 실행 요약(Annotations)에서도 원인이 바로 보이게 마지막 줄들을 남겨요
-            MSG="$(tail -n 15 "$LOG" | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g')"
-            echo "::error title=클로드 실행 실패::$MSG"
-            exit 1
-          fi
+            > "$OUT" 2> "$ERR"
+          CODE=$?
+          set -e
+          echo "클로드 종료 코드: $CODE"
+          if [ -s "$ERR" ]; then echo "--- 오류 출력 (마지막 20줄) ---"; tail -n 20 "$ERR"; fi
+
+          # 마지막 요약과 멈춘 이유를 로그와 실행 요약 화면에 남기고, 끝까지 못 했으면 실패로 표시해요.
+          # 실패하면 뒤 단계(검사·커밋)는 건너뛰어요. 빠진 결과는 다음 실행이 지난 7일을 다시 보며 채워요.
+          BUDGET="$BUDGET" CODE="$CODE" ERR="$ERR" node - "$OUT" <<'JS'
+          const fs = require("fs");
+          const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+          const write = (text) => summaryFile && fs.appendFileSync(summaryFile, text + "\n");
+          const annotate = (title, msg) =>
+            console.log(`::error title=${title}::${String(msg).slice(0, 1500).replace(/%/g, "%25").replace(/\r/g, "").replace(/\n/g, "%0A")}`);
+
+          let r;
+          try {
+            r = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          } catch {
+            const err = fs.existsSync(process.env.ERR) ? fs.readFileSync(process.env.ERR, "utf8").slice(-1500) : "";
+            write("### 클로드 실행 결과\n- 상태: **실패** (결과를 받지 못했어요)");
+            annotate("클로드 실행 실패", `종료 코드 ${process.env.CODE}. ${err || "출력이 없어요."}`);
+            process.exit(1);
+          }
+
+          const ok = r.subtype === "success" && !r.is_error;
+          const reasons = {
+            error_max_budget_usd: `비용 상한($${process.env.BUDGET})에 닿아서 도중에 멈췄어요`,
+            error_max_turns: "턴 상한에 닿아서 도중에 멈췄어요",
+            error_during_execution: "실행 중 오류로 멈췄어요",
+          };
+          const reason = ok ? "끝까지 마쳤어요" : reasons[r.subtype] ?? `멈췄어요 (${r.subtype}${r.is_error ? ", 오류" : ""})`;
+          const cost = typeof r.total_cost_usd === "number" ? `$${r.total_cost_usd.toFixed(2)}` : "알 수 없음";
+          const text = typeof r.result === "string" && r.result.trim() ? r.result.trim() : "(요약 없음)";
+
+          console.log(`상태: ${reason} / 계산상 비용: ${cost} / 턴: ${r.num_turns ?? "?"}`);
+          console.log("--- 클로드 마지막 요약 ---");
+          console.log(text);
+
+          write(`### 클로드 실행 결과\n- 상태: **${ok ? "성공" : "실패"}**, ${reason}\n- 계산상 비용: ${cost} (상한 $${process.env.BUDGET}) · 턴: ${r.num_turns ?? "?"}\n\n#### 클로드 마지막 요약\n\n${text}\n`);
+
+          if (!ok) {
+            annotate("클로드가 일을 끝까지 하지 못했어요", `${reason}. ${text}`);
+            process.exit(1);
+          }
+          JS
 
       - name: 데이터 말고 다른 파일을 고쳤는지 확인
         if: steps.ctx.outputs.skip != 'true'
