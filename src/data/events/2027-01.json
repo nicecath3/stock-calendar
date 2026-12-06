@@ -1,6 +1,6 @@
 {
   "month": "2027-01",
-  "updatedAt": "2026-12-07T00:48:13+09:00",
+  "updatedAt": "2026-12-07T06:37:04+09:00",
   "events": [
     {
       "id": "2027-01-01-kr-holiday",
@@ -165,14 +165,14 @@
     },
     {
       "id": "2027-01-29-us-gdp",
-      "date": "2027-01-29",
+      "date": "2027-01-28",
       "time": "22:30",
       "country": "US",
       "category": "경제지표",
       "importance": 2,
       "title": "미국 4분기 GDP 속보치",
       "summary": "지난해 4분기 미국 경제 성장률 첫 발표예요. 경기 둔화 여부를 판단하는 핵심 지표예요.",
-      "confirmed": false
+      "confirmed": true
     }
   ]
 }
