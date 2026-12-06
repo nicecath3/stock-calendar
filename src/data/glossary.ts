@@ -189,3 +189,15 @@ export const GLOSSARY: GlossaryTerm[] = [
 export function findTerms(text: string): GlossaryTerm[] {
   return GLOSSARY.filter((t) => t.matches.some((m) => text.includes(m)));
 }
+
+/** 용어 사전 페이지의 묶음 (용어 id 순서대로 보여줘요) */
+export const GLOSSARY_GROUPS: { title: string; ids: string[] }[] = [
+  { title: "만기·수급", ids: ["quadruple-witching", "option-expiry", "closing-auction", "program-trading", "passive-fund"] },
+  { title: "금리·중앙은행", ids: ["fomc", "dot-plot", "fedwatch", "bok-mpc", "boj"] },
+  {
+    title: "경제지표",
+    ids: ["cpi", "ppi", "nonfarm-payrolls", "retail-sales", "gdp-advance", "export-import", "industrial-activity"],
+  },
+  { title: "실적·지수", ids: ["consensus", "preliminary-earnings", "index-rebalancing", "msci"] },
+  { title: "제도·세금", ids: ["sidecar", "stabilization-fund", "major-shareholder-tax", "early-close"] },
+];

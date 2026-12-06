@@ -6,6 +6,18 @@ export const HEAT_BG: Record<Importance, string> = {
   3: "bg-heat-3",
 };
 
+/** 지난 날: 색을 채우지 않고 같은 색 테두리만 (반투명으로 섞여 색이 변하지 않게) */
+export const HEAT_OUTLINE: Record<Importance, string> = {
+  1: "border-heat-1",
+  2: "border-heat-2",
+  3: "border-heat-3",
+};
+
+/** 중요도 표시 색: 다가올 날은 채우고, 지난 날은 테두리만 */
+export function heatMark(level: Importance, past: boolean, border = "border-[1.5px]"): string {
+  return past ? `${border} ${HEAT_OUTLINE[level]}` : HEAT_BG[level];
+}
+
 
 export function maxImportance(events: MarketEvent[]): Importance | null {
   if (events.length === 0) return null;

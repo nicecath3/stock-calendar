@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "plex",
+        "createdAt": "2026-12-06T14:33:49.616Z",
+        "reason": "agent verified: 'Plex' is the local alias for IBM Plex Sans KR loaded in opengraph-image.tsx (lines 21, 106-107), the font DESIGN.md declares"
+      }
+    ]
+  }
+}

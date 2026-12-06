@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { YEAR as ANNUAL_YEAR } from "@/data/annual/2027";
 
 interface Props {
   /** 지금 보고 있는 달 (YYYY-MM) */
@@ -23,8 +25,8 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
 
   const year = Number(month.slice(0, 4));
   const monthNumber = Number(month.slice(5));
-  // 소식이 있는 해만 넘겨볼 수 있어요 (중간에 빈 해가 있으면 건너뛰어요)
-  const years = [...new Set(availableMonths.map((m) => Number(m.slice(0, 4))))].sort((a, b) => a - b);
+  // 소식이 있는 해와 연간 일정이 있는 해만 넘겨볼 수 있어요 (중간에 빈 해가 있으면 건너뛰어요)
+  const years = [...new Set([...availableMonths.map((m) => Number(m.slice(0, 4))), ANNUAL_YEAR])].sort((a, b) => a - b);
   const prevYear = years.filter((y) => y < viewYear).pop();
   const nextYear = years.find((y) => y > viewYear);
 
@@ -52,6 +54,18 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
     };
   }, [open]);
 
+  /** 해를 넘긴 뒤 누른 버튼이 비활성이 되면, 포커스를 그 해의 고를 수 있는 달(없으면 반대쪽 해 버튼)로 옮겨요 */
+  const changeYear = (y: number, button: HTMLButtonElement) => {
+    setViewYear(y);
+    requestAnimationFrame(() => {
+      if (!button.disabled) return;
+      const target =
+        dialogRef.current?.querySelector<HTMLElement>("[data-month]:not(:disabled)") ??
+        dialogRef.current?.querySelector<HTMLElement>("[data-year-button]:not(:disabled)");
+      target?.focus();
+    });
+  };
+
   const toggle = () => {
     if (!open) setViewYear(year);
     setOpen(!open);
@@ -62,13 +76,14 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
       <h1 className="text-xl sm:text-2xl">
         <button
           ref={triggerRef}
+          id="month-title"
           type="button"
           onClick={toggle}
           aria-expanded={open}
           aria-haspopup="dialog"
           className="group flex items-end gap-3 rounded-lg text-left"
         >
-          <span className="font-display text-7xl font-semibold leading-[0.8] tracking-tight sm:text-8xl">
+          <span aria-hidden className="font-display text-7xl font-semibold leading-[0.8] tracking-tight sm:text-8xl">
             {monthNumber}
           </span>
           <span className="pb-0.5">
@@ -112,18 +127,19 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
               label="이전 해"
               direction="prev"
               disabled={prevYear === undefined}
-              onClick={() => prevYear !== undefined && setViewYear(prevYear)}
+              onClick={(e) => prevYear !== undefined && changeYear(prevYear, e.currentTarget)}
             />
             <span className="font-display text-lg font-semibold">{viewYear}년</span>
             <YearButton
               label="다음 해"
               direction="next"
               disabled={nextYear === undefined}
-              onClick={() => nextYear !== undefined && setViewYear(nextYear)}
+              onClick={(e) => nextYear !== undefined && changeYear(nextYear, e.currentTarget)}
             />
           </div>
 
-          <div className="mt-3 grid grid-cols-4 gap-1.5">
+          <p className="mt-2 text-xs text-ink-soft">회색 달은 아직 일정을 정리하지 않은 달이에요.</p>
+          <div className="mt-2 grid grid-cols-4 gap-1.5">
             {MONTHS.map((m) => {
               const key = `${viewYear}-${String(m).padStart(2, "0")}`;
               const hasNews = availableMonths.includes(key);
@@ -133,20 +149,22 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
               // 소식이 없는 달은 회색으로 보이고 고를 수 없어요
               if (!hasNews) {
                 return (
-                  <span
+                  <button
                     key={m}
-                    aria-disabled
-                    title="소식이 없는 달이에요"
+                    type="button"
+                    disabled
+                    title="아직 정리된 일정이 없는 달이에요"
                     className={`${base} cursor-not-allowed text-ink-soft/35`}
                   >
                     {m}월
-                  </span>
+                  </button>
                 );
               }
               return (
                 <button
                   key={m}
                   type="button"
+                  data-month
                   aria-current={current ? "true" : undefined}
                   onClick={() => {
                     setOpen(false);
@@ -161,6 +179,19 @@ export function MonthPicker({ month, availableMonths, onSelect }: Props) {
               );
             })}
           </div>
+
+          {/* 아직 달력에 없는 달은 연간 일정에서 큰 일정을 먼저 볼 수 있어요 */}
+          {viewYear === ANNUAL_YEAR && (
+            <Link
+              href={`/schedule/${ANNUAL_YEAR}`}
+              className="mt-3 flex h-10 items-center justify-between rounded-lg border border-line px-3 text-sm font-medium hover:border-ink"
+            >
+              {ANNUAL_YEAR}년 연간 일정 보기
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </Link>
+          )}
         </div>
       )}
     </div>
@@ -176,11 +207,12 @@ function YearButton({
   label: string;
   direction: "prev" | "next";
   disabled: boolean;
-  onClick: () => void;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
     <button
       type="button"
+      data-year-button
       onClick={onClick}
       disabled={disabled}
       aria-label={label}

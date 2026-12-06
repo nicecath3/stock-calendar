@@ -39,7 +39,7 @@ export function TermChips({ event }: { event: MarketEvent }) {
         })}
       </div>
       {open && (
-        <div className="mt-2 rounded-lg border border-line bg-paper px-3 py-2.5 text-[13px] leading-relaxed text-ink">
+        <div className="mt-2 rounded-lg border border-line bg-paper px-3 py-2.5 text-sm leading-relaxed text-ink">
           <p>{open.short}</p>
           <Link
             href={`/terms#${open.id}`}

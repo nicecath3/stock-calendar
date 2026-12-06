@@ -7,6 +7,8 @@ interface Props {
   /** 오늘 (한국시간, YYYY-MM-DD) */
   today: string;
   onPick: (date: string) => void;
+  /** 이번 달이 아닌 달을 보고 있을 때: 이 띠는 오늘 기준이라고 분명히 알려요 */
+  awayFromToday?: boolean;
 }
 
 /** 오늘부터 며칠 안의 일정을 보여줄지 */
@@ -42,7 +44,7 @@ function getUpcoming(months: MonthEvents[], today: string): MarketEvent[] {
 }
 
 /** 캘린더 위 "다가오는 큰 일정" 띠 */
-export function UpcomingStrip({ months, today, onPick }: Props) {
+export function UpcomingStrip({ months, today, onPick, awayFromToday = false }: Props) {
   const events = getUpcoming(months, today);
 
   return (
@@ -51,7 +53,9 @@ export function UpcomingStrip({ months, today, onPick }: Props) {
         <h2 id="upcoming-title" className="text-base font-bold sm:text-lg">
           다가오는 큰 일정
         </h2>
-        <span className="text-xs text-ink-soft">앞으로 2주</span>
+        <span className={`text-xs ${awayFromToday ? "font-semibold text-ink" : "text-ink-soft"}`}>
+          {awayFromToday ? "오늘 기준 앞으로 2주" : "앞으로 2주"}
+        </span>
       </div>
 
       {events.length === 0 ? (

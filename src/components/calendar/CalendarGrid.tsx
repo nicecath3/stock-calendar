@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { COUNTRY_LABEL, IMPORTANCE_LABEL, toDateKey } from "@/lib/month";
 import type { MarketEvent } from "@/types/event";
-import { HEAT_BG, isClosedDay, maxImportance } from "./heat";
+import { heatMark, isClosedDay, maxImportance } from "./heat";
 
 interface Props {
   month: string;
@@ -12,6 +12,8 @@ interface Props {
   activeDate: string;
   today: string | null;
   onSelect: (date: string) => void;
+  /** 화살표 키로 달 밖(이전·다음 달)으로 나갈 때 */
+  onCross: (date: string) => void;
 }
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -34,14 +36,21 @@ function getClosedLabel(events: MarketEvent[]): string | null {
   const [only] = countries;
   return `${COUNTRY_LABEL[only]} 휴장`;
 }
-/** 일정이 3개 이상이면 가장 중요한 1개만 보여주고 나머지는 "N개 더 있음"으로 줄여요 */
-const COLLAPSE_FROM = 3;
-function previewEvents(events: MarketEvent[]): MarketEvent[] {
-  if (events.length < COLLAPSE_FROM) return events;
-  // 중요도가 같으면 시간순으로 먼저 오는 일정
-  const top = events.reduce((best, e) => (e.importance > best.importance ? e : best));
-  return [top];
+/** 칸에는 중요한 일정 2개까지 제목을 보여주고, 나머지는 "+N" (목록은 이미 중요한 순서예요) */
+const PREVIEW_COUNT = 2;
+
+/** 날짜를 하루씩 옮겨요 (달을 넘어갈 수 있어요) */
+function shiftDate(date: string, days: number): string {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 }
+
+/** 휴대폰 점: 색만이 아니라 크기·모양으로도 중요도를 구분해요 */
+const DOT_SHAPE = {
+  3: "h-2 w-2",
+  2: "h-1.5 w-1.5",
+  1: "h-1.5 w-1.5",
+} as const;
 
 export function CalendarGrid({
   month,
@@ -52,6 +61,7 @@ export function CalendarGrid({
   activeDate,
   today,
   onSelect,
+  onCross,
 }: Props) {
   const cells: (number | null)[] = [
     ...Array.from({ length: firstWeekday }, () => null),
@@ -69,7 +79,7 @@ export function CalendarGrid({
   }, [activeDate]);
 
   return (
-    <section aria-label={`${monthNumber}월 달력`} className="overflow-hidden rounded-lg border border-line bg-surface">
+    <section id="calendar-grid" aria-label={`${monthNumber}월 달력`} className="scroll-mt-4 overflow-hidden rounded-lg border border-line bg-surface">
       <div className="grid grid-cols-7 border-b border-line text-center text-xs font-medium text-ink-soft">
         {WEEKDAYS.map((w) => (
           <div key={w} className="py-2">
@@ -94,6 +104,8 @@ export function CalendarGrid({
           const selected = date === activeDate;
           const isToday = date === today;
           const weekday = i % 7;
+          const past = today !== null && date < today;
+          const preview = listed.slice(0, PREVIEW_COUNT);
 
           return (
             <button
@@ -107,14 +119,18 @@ export function CalendarGrid({
                 const step = ARROW_STEP[e.key];
                 if (step === undefined) return;
                 e.preventDefault();
-                const next =
-                  e.key === "Home" ? 1 : e.key === "End" ? daysInMonth : Math.min(daysInMonth, Math.max(1, day + step));
+                // 화살표로 달 밖으로 나가면 이전·다음 달의 그 날로 넘어가요
+                if (step !== 0 && (day + step < 1 || day + step > daysInMonth)) {
+                  onCross(shiftDate(date, step));
+                  return;
+                }
+                const next = e.key === "Home" ? 1 : e.key === "End" ? daysInMonth : day + step;
                 if (next === day) return;
                 movedByKey.current = true;
                 onSelect(toDateKey(month, next));
               }}
               aria-pressed={selected}
-              aria-label={`${monthNumber}월 ${day}일${isToday ? ", 오늘" : ""}, 일정 ${events.length}개${level ? `, ${IMPORTANCE_LABEL[level]}` : ""}`}
+              aria-label={`${monthNumber}월 ${day}일${isToday ? ", 오늘" : ""}${closedLabel ? `, ${closedLabel}` : ""}, 일정 ${listed.length}개${level ? `, ${IMPORTANCE_LABEL[level]}` : ""}${listed[0] ? `, ${listed[0].title}${listed.length > 1 ? ` 외 ${listed.length - 1}개` : ""}` : ""}`}
               className={`relative flex min-h-14 min-w-0 flex-col items-stretch p-1 text-left sm:min-h-28 sm:p-2 ${edge} ${
                 closed ? "closed-day" : ""
               } ${selected ? "z-10 outline-2 -outline-offset-2 outline-ink" : "hover:bg-paper/60"}`}
@@ -122,7 +138,7 @@ export function CalendarGrid({
               <span className="flex items-center justify-between gap-1">
                 <span
                   className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 font-display text-base font-semibold leading-none sm:text-lg ${
-                    isToday ? "bg-ink text-surface" : weekday === 0 || weekday === 6 ? "text-ink-soft" : ""
+                    isToday ? "bg-ink text-surface" : past || weekday === 0 || weekday === 6 ? "text-ink-soft" : ""
                   }`}
                 >
                   {day}
@@ -141,25 +157,26 @@ export function CalendarGrid({
                 </span>
               )}
 
-              {/* 모바일: 점으로 표시 */}
-              <span className="mt-auto flex flex-wrap justify-center gap-0.5 pb-0.5 sm:hidden">
-                {listed.slice(0, 4).map((e) => (
-                  <span key={e.id} className={`h-1.5 w-1.5 rounded-full ${HEAT_BG[e.importance]}`} />
+              {/* 모바일: 점으로 표시 (중요한 순서, 3개까지) */}
+              <span className={`mt-auto flex flex-wrap items-center justify-center gap-0.5 pb-0.5 sm:hidden`}>
+                {listed.slice(0, 3).map((e) => (
+                  <span key={e.id} className={`rounded-full ${DOT_SHAPE[e.importance]} ${heatMark(e.importance, past)}`} />
                 ))}
+                {listed.length > 3 && (
+                  <span className="font-display text-[11px] leading-none text-ink-soft">+{listed.length - 3}</span>
+                )}
               </span>
 
               {/* 태블릿 이상: 제목 표시 */}
-              <span className="mt-1.5 hidden flex-col gap-1 sm:flex">
-                {previewEvents(listed).map((e) => (
+              <span className={`mt-1.5 hidden flex-col gap-1 sm:flex ${past ? "text-ink-soft" : ""}`}>
+                {preview.map((e) => (
                   <span key={e.id} className="flex min-w-0 items-start gap-1.5 text-xs leading-snug">
-                    <span className={`mt-[3px] h-2.5 w-1 shrink-0 rounded-full ${HEAT_BG[e.importance]}`} />
+                    <span className={`mt-[3px] h-2.5 w-1 shrink-0 rounded-full ${heatMark(e.importance, past, "border")}`} />
                     <span className="line-clamp-2 min-w-0">{e.title}</span>
                   </span>
                 ))}
-                {listed.length > previewEvents(listed).length && (
-                  <span className="pl-2.5 text-[11px] text-ink-soft">
-                    일정 {listed.length - previewEvents(listed).length}개 더 있음
-                  </span>
+                {listed.length > preview.length && (
+                  <span className="pl-2.5 font-display text-xs font-semibold text-ink-soft">+{listed.length - preview.length}</span>
                 )}
               </span>
             </button>
