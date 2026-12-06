@@ -69,12 +69,18 @@ jobs:
             TODAY=$(TZ=Asia/Seoul date +%F)
           fi
           YESTERDAY=$(date -d "$TODAY -1 day" +%F)
+          # 지난 7일: 전날 실행이 실패해도 다음 실행이 빠진 결과를 채워요
+          WEEK_START=$(date -d "$TODAY -7 day" +%F)
+          WEEK_MONTH=${WEEK_START:0:7}
           THIS_MONTH=${TODAY:0:7}
           NEXT_MONTH=$(date -d "${THIS_MONTH}-01 +1 month" +%Y-%m)
           NOW_ISO=$(TZ=Asia/Seoul date +%Y-%m-%dT%H:%M:%S+09:00)
 
           if [ "$MODE" = "backfill" ]; then
             MONTHS="$BACKFILL_MONTHS"
+          elif [ "$WEEK_MONTH" != "$THIS_MONTH" ]; then
+            # 월초에는 지난 7일이 지난달에 걸쳐서, 지난달 파일도 함께 봐요
+            MONTHS="$WEEK_MONTH $THIS_MONTH $NEXT_MONTH"
           else
             MONTHS="$THIS_MONTH $NEXT_MONTH"
           fi
@@ -104,10 +110,11 @@ jobs:
             echo "mode=$MODE"
             echo "today=$TODAY"
             echo "yesterday=$YESTERDAY"
+            echo "week_start=$WEEK_START"
             echo "months=$MONTHS"
             echo "now_iso=$NOW_ISO"
           } >> "$GITHUB_OUTPUT"
-          echo "모드: $MODE / 오늘: $TODAY / 전날: $YESTERDAY / 조사할 달: $MONTHS"
+          echo "모드: $MODE / 오늘: $TODAY / 지난 7일: $WEEK_START ~ $YESTERDAY / 조사할 달: $MONTHS"
 
       - name: 지시문 만들기
         if: steps.ctx.outputs.skip != 'true'
@@ -115,12 +122,14 @@ jobs:
           MODE: ${{ steps.ctx.outputs.mode }}
           TODAY: ${{ steps.ctx.outputs.today }}
           YESTERDAY: ${{ steps.ctx.outputs.yesterday }}
+          WEEK_START: ${{ steps.ctx.outputs.week_start }}
           MONTHS: ${{ steps.ctx.outputs.months }}
           NOW_ISO: ${{ steps.ctx.outputs.now_iso }}
         run: |
           sed -e "s|{{MODE}}|$MODE|g" \
               -e "s|{{TODAY}}|$TODAY|g" \
               -e "s|{{YESTERDAY}}|$YESTERDAY|g" \
+              -e "s|{{WEEK_START}}|$WEEK_START|g" \
               -e "s|{{TARGET_MONTHS}}|$MONTHS|g" \
               -e "s|{{NOW_ISO}}|$NOW_ISO|g" \
               scripts/update-events-prompt.md > "$RUNNER_TEMP/prompt.md"
