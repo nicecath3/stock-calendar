@@ -1,6 +1,8 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { CalendarApp } from "@/components/CalendarApp";
+import { CalendarSkeleton } from "@/components/CalendarSkeleton";
+import { SiteHeader } from "@/components/SiteHeader";
 import { getAllMonthEvents, getMonthForToday } from "@/lib/events";
 import { todayInKorea } from "@/lib/month";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -23,7 +25,10 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Suspense fallback={<main className="mx-auto min-h-screen w-full max-w-7xl flex-1" aria-busy />}>
+      {/* 상단 바는 기다리는 영역 밖에 둬서, 다른 페이지에서 돌아올 때도 그대로 있어요 */}
+      <SiteHeader />
+      {/* 오늘 날짜를 서버에서 계산하는 동안 같은 자리에 뼈대를 먼저 보여줘요 (빈 화면 깜빡임 방지) */}
+      <Suspense fallback={<CalendarSkeleton />}>
         <CurrentMonth searchParams={searchParams} />
       </Suspense>
     </>
