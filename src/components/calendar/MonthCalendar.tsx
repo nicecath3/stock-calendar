@@ -159,7 +159,7 @@ export function MonthCalendar({
     <>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <MonthPicker month={data.month} availableMonths={availableMonths} onSelect={(m) => onMonthChange(m, "title")} />
-        <MonthNav month={data.month} availableMonths={availableMonths} today={today} onSelect={onMonthChange} />
+        <MonthNav month={data.month} availableMonths={availableMonths} onSelect={onMonthChange} />
       </header>
 
       {children}

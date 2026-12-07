@@ -5,31 +5,17 @@ interface Props {
   month: string;
   /** 소식이 있는 달 (YYYY-MM) */
   availableMonths: string[];
-  /** 오늘 (한국시간, YYYY-MM-DD) */
-  today: string;
   onSelect: (month: string, focus: FocusTarget) => void;
 }
 
-/** 월 제목 옆: 이전 달 · 오늘 · 다음 달 (소식이 있는 달만 오가요) */
-export function MonthNav({ month, availableMonths, today, onSelect }: Props) {
+/** 월 제목 옆: 이전 달 · 다음 달 (소식이 있는 달만 오가요) */
+export function MonthNav({ month, availableMonths, onSelect }: Props) {
   const sorted = [...availableMonths].sort();
   const prev = sorted.filter((m) => m < month).pop();
   const next = sorted.find((m) => m > month);
-  const todayMonth = today.slice(0, 7);
-  const awayFromToday = month !== todayMonth && sorted.includes(todayMonth);
 
   return (
     <nav aria-label="달 이동" className="flex items-center gap-1.5">
-      {awayFromToday && (
-        <button
-          id="month-nav-today"
-          type="button"
-          onClick={() => onSelect(todayMonth, "today")}
-          className="h-10 rounded-lg border border-line bg-surface px-3.5 text-sm font-medium hover:border-ink"
-        >
-          오늘
-        </button>
-      )}
       <StepButton label="이전 달" direction="prev" target={prev} onSelect={(m) => onSelect(m, "prev")} />
       <StepButton label="다음 달" direction="next" target={next} onSelect={(m) => onSelect(m, "next")} />
     </nav>

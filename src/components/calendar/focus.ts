@@ -1,10 +1,9 @@
 /** 화면을 다시 그린 뒤 포커스를 돌려줄 곳 */
-export type FocusTarget = "prev" | "next" | "today" | "title" | "grid" | "detail" | "detail-prev" | "detail-next";
+export type FocusTarget = "prev" | "next" | "title" | "grid" | "detail" | "detail-prev" | "detail-next";
 
 const TARGET_ID: Record<Exclude<FocusTarget, "grid">, string> = {
   prev: "month-nav-prev",
   next: "month-nav-next",
-  today: "month-nav-today",
   title: "month-title",
   detail: "detail-title",
   "detail-prev": "detail-prev",
