@@ -221,7 +221,7 @@ export default function Annual2027Page() {
             ))}
           </ul>
           <p className="mt-3 text-xs leading-relaxed text-ink-soft">
-            일정은 기관 사정으로 바뀔 수 있어요. 바뀐 일정은 매일 밤 업데이트로 캘린더에 먼저 반영돼요.
+            일정은 기관 사정으로 바뀔 수 있어요. 바뀐 일정은 정기 업데이트로 캘린더에 먼저 반영돼요.
           </p>
         </section>
       </main>
