@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-13T14:30:08+09:00",
+  "updatedAt": "2026-12-14T13:49:10+09:00",
   "events": [
     {
       "id": "2026-12-01-kr-export",
@@ -346,7 +346,14 @@
       "importance": 2,
       "title": "일본은행(BOJ) 금리 결정",
       "summary": "12월 17~18일 회의 결과예요. 엔화 흐름이 바뀌면 원·달러 환율과 외국인 수급에도 영향을 줄 수 있어요.",
-      "confirmed": true
+      "confirmed": true,
+      "forecast": {
+        "metric": "정책금리 결정",
+        "consensus": "0.25%p 인상(1.25%→1.50%)",
+        "previous": "1.25%",
+        "source": "로이터 이코노미스트 설문(70명 전원 인상 예상)",
+        "asOf": "2026-12-09"
+      }
     },
     {
       "id": "2026-12-18-us-witching",
