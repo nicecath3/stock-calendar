@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-15T20:10:29+09:00",
+  "updatedAt": "2026-12-16T15:53:27+09:00",
   "events": [
     {
       "id": "2026-12-01-kr-export",
@@ -355,7 +355,49 @@
       "importance": 2,
       "title": "미국 11월 생산자물가(PPI)",
       "summary": "CPI 이후 나오는 물가 지표로, 물가 흐름을 한 번 더 확인하는 자료예요.",
-      "confirmed": true
+      "confirmed": true,
+      "forecast": {
+        "metric": "11월 근원 PPI(식품·에너지 제외) 전월 대비",
+        "consensus": "+0.2%",
+        "actual": "+0.4%",
+        "source": "언론 보도 집계",
+        "asOf": "2026-12-15"
+      },
+      "result": {
+        "headline": "11월 PPI 전월 대비 -0.1%(예상 부합), 전년 동월 대비 +5.7%(예상 +6.0%), 근원 PPI 전월 대비 +0.4%",
+        "vsExpectation": "above",
+        "marketReaction": "근원 PPI가 예상(+0.2%)을 크게 웃돌아 내년 추가 금리 인상 우려가 커졌고, 장 초반 오르던 뉴욕증시가 발표 뒤 하락 전환했어요."
+      }
+    },
+    {
+      "id": "2026-12-15-kr-kospi-fall",
+      "date": "2026-12-15",
+      "country": "KR",
+      "category": "수급",
+      "importance": 2,
+      "title": "코스피 2%대 하락, 외국인 2조 원대 순매도",
+      "summary": "전 거래일 반등 뒤 오라클·마이크론 실적과 미국 PPI를 앞둔 경계감에 외국인 매도가 이어졌어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "코스피 5,010.04(-2.36%) 마감",
+        "vsExpectation": "below",
+        "marketReaction": "외국인이 코스피에서 약 2조 8,029억 원 순매도했고 개인(약 1조 6,905억 원)과 기관(약 3,015억 원)이 순매수했어요. 장중 4,900선 아래까지 밀렸다가 막판에 5,000선 위로 올라왔어요."
+      }
+    },
+    {
+      "id": "2026-12-16-us-ppi-selloff",
+      "date": "2026-12-16",
+      "country": "US",
+      "category": "수급",
+      "importance": 3,
+      "title": "뉴욕증시 3대 지수 하락, 근원 PPI 뒤 긴축 우려 (현지 12/15)",
+      "summary": "장 초반 상승하던 지수가 근원 생산자물가 발표 뒤 하락 전환했어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "다우 47,713.51(-1.62%), S&P500 6,893.46(-1.30%), 나스닥 23,106.42(-0.87%) 마감",
+        "vsExpectation": "below",
+        "marketReaction": "근원 PPI가 예상을 웃돌아 추가 금리 인상 우려가 커졌어요. 엔비디아는 3%대 하락했고 WTI는 76달러대로 내렸어요. 오라클은 실적 발표 뒤 크게 움직였는데 매체별로 방향 보도가 달라 확인이 더 필요해요."
+      }
     },
     {
       "id": "2026-12-16-us-retail",
