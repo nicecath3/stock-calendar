@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-16T15:53:27+09:00",
+  "updatedAt": "2026-12-17T07:02:06+09:00",
   "events": [
     {
       "id": "2026-12-01-kr-export",
@@ -408,7 +408,42 @@
       "importance": 2,
       "title": "미국 11월 소매판매",
       "summary": "연말 소비 시즌 성적표예요. 소비 관련주와 경기 기대에 영향을 줘요.",
-      "confirmed": true
+      "confirmed": true,
+      "result": {
+        "headline": "11월 소매판매 전월 대비 변동 없음(0.0%)",
+        "vsExpectation": "inline",
+        "marketReaction": "예상에 부합했어요. 같은 날 뉴욕증시는 반도체주가 이끌며 반등했어요."
+      }
+    },
+    {
+      "id": "2026-12-16-kr-kospi-chip-rebound",
+      "date": "2026-12-16",
+      "country": "KR",
+      "category": "수급",
+      "importance": 2,
+      "title": "코스피 장중 4,860선까지 밀렸다 5,039 마감, 코스닥은 하락",
+      "summary": "마이크론 실적을 앞둔 경계감에 장 초반 급락했지만 반도체 대형주가 반등하며 5,000선을 지켰어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "코스피 5,039.69(+0.59%), 코스닥 732.52(-1.08%) 마감",
+        "vsExpectation": "above",
+        "marketReaction": "외국인이 코스피에서 9거래일 연속 순매도(매체별 약 9,400억 원)했어요. 삼성전자 +1.3%대, SK하이닉스 +1.8%대로 올랐어요. 기타법인 순매수 대부분은 SK하이닉스 자사주 매입으로 보여요."
+      }
+    },
+    {
+      "id": "2026-12-17-us-chip-rebound",
+      "date": "2026-12-17",
+      "country": "US",
+      "category": "수급",
+      "importance": 2,
+      "title": "뉴욕증시 3대 지수 반등, 반도체주 강세 (현지 12/16)",
+      "summary": "반도체주가 오르며 전날 하락분을 일부 만회했어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "다우 47,906.50(+0.40%), S&P500 6,970.32(+1.11%), 나스닥 23,439.13(+1.44%) 마감(보도 기준)",
+        "vsExpectation": "above",
+        "marketReaction": "마이크론이 애플과의 반도체 공급 협력 소식에 7% 안팎 올랐고 엔비디아도 3% 안팎 올랐어요. 출처마다 수치가 조금 달라요."
+      }
     },
     {
       "id": "2026-12-18-global-boj",
