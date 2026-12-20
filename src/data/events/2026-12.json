@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-20T03:04:59+09:00",
+  "updatedAt": "2026-12-21T03:08:44+09:00",
   "events": [
     {
       "id": "2026-12-01-kr-export",
@@ -492,7 +492,27 @@
       "importance": 3,
       "title": "미국 네 마녀의 날 (쿼드러플 위칭)",
       "summary": "지수·개별주식 선물과 옵션이 동시에 만기돼요. 미국 장 마감 직전 거래량이 연중 최고 수준으로 몰리는 날이에요.",
-      "confirmed": true
+      "confirmed": true,
+      "result": {
+        "headline": "만기일 뉴욕증시 3대 지수가 사흘 연속 상승 마감했어요",
+        "vsExpectation": "above",
+        "marketReaction": "약 7조 6천억 달러 규모 옵션·선물 만기를 소화하며 S&P500이 1.46% 올랐어요(한 집계 사이트 기준)."
+      }
+    },
+    {
+      "id": "2026-12-19-us-three-day-rally",
+      "date": "2026-12-19",
+      "country": "US",
+      "category": "수급",
+      "importance": 2,
+      "title": "뉴욕증시 3대 지수 사흘 연속 상승, 기술주 강세 (현지 12/18)",
+      "summary": "미중 관계 불확실성이 줄고 기술주가 오르며 지수가 주간 상승으로 마쳤어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "다우 49,574.63(+1.23%), S&P500 7,301.33(+1.46%), 나스닥 24,888.18(+1.92%) 마감",
+        "vsExpectation": "above",
+        "marketReaction": "S&P500은 4월 이후 가장 좋은 3거래일 상승 흐름이에요. 일부 자동 생성 사이트 수치라 공식 집계와 조금 다를 수 있어요."
+      }
     },
     {
       "id": "2026-12-18-us-rebalance",
