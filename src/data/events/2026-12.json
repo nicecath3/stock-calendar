@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-23T05:11:59+09:00",
+  "updatedAt": "2026-12-24T04:46:31+09:00",
   "events": [
     {
       "id": "2026-12-01-kr-export",
@@ -556,6 +556,21 @@
       }
     },
     {
+      "id": "2026-12-21-kr-kospi-santa",
+      "date": "2026-12-21",
+      "country": "KR",
+      "category": "수급",
+      "importance": 2,
+      "title": "코스피 2%대 상승, 5,290선 마감",
+      "summary": "미국 증시 강세와 수출 호조 속에 기관이 크게 사며 지수를 끌어올렸어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "코스피 5,290.34(+2.72%) 마감",
+        "vsExpectation": "above",
+        "marketReaction": "외국인은 12거래일 연속 순매도(이날 약 4,240억 원)했지만 기관이 약 1조 3천억 원 가까이 순매수했어요."
+      }
+    },
+    {
       "id": "2026-12-22-us-rebound",
       "date": "2026-12-22",
       "country": "US",
@@ -586,6 +601,36 @@
       }
     },
     {
+      "id": "2026-12-23-us-semi-selloff",
+      "date": "2026-12-23",
+      "country": "US",
+      "category": "수급",
+      "importance": 3,
+      "title": "뉴욕증시 반도체주 급락, 나스닥 1%대 하락 (현지 12/22)",
+      "summary": "미국 의회의 대중 반도체 수출통제 강화 법안 처리와 엔비디아 신용등급 강등이 겹쳐 반도체주가 크게 내렸어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "다우 49,781.23(-0.04%), S&P500 7,318.07(-0.42%), 나스닥 24,745.98(-1.08%) 마감",
+        "vsExpectation": "below",
+        "marketReaction": "필라델피아반도체지수 -4.57%, 엔비디아 -4.6%, AMD -5.8%, 브로드컴 -2.71%예요. S&P가 수출통제 위반 조사 등을 이유로 엔비디아 신용등급을 AA에서 AA-로 낮췄어요. 4거래일 연속 상승이 멈췄어요."
+      }
+    },
+    {
+      "id": "2026-12-23-kr-kospi-rebound",
+      "date": "2026-12-23",
+      "country": "KR",
+      "category": "수급",
+      "importance": 2,
+      "title": "코스피 1%대 반등, 외국인 14거래일 만에 순매수 전환",
+      "summary": "전날 급락으로 악재가 상당 부분 반영됐다는 인식과 대통령의 수출통제법 서명 유보 입장이 투자심리를 되살렸어요.",
+      "confirmed": true,
+      "result": {
+        "headline": "코스피 5,223.44(+0.97%) 마감",
+        "vsExpectation": "above",
+        "marketReaction": "간밤 미국 반도체주 급락에도 올랐어요. 기관이 약 1조 원 순매수했고 외국인은 매체별로 순매수 전환으로 보도됐어요(수치는 매체마다 달라요)."
+      }
+    },
+    {
       "id": "2026-12-23-us-pce",
       "date": "2026-12-23",
       "time": "22:30",
@@ -594,7 +639,19 @@
       "importance": 3,
       "title": "미국 11월 개인소비지출(PCE) 물가",
       "summary": "연준이 가장 중요하게 보는 물가 지표예요. 개인소득·지출도 함께 나와 금리 기대에 영향을 줘요.",
-      "confirmed": true
+      "confirmed": true,
+      "forecast": {
+        "metric": "11월 근원 PCE 물가 전년 동월 대비",
+        "consensus": "+3.3%",
+        "actual": "+3.4%",
+        "source": "뉴시스 집계",
+        "asOf": "2026-12-23"
+      },
+      "result": {
+        "headline": "11월 PCE 전년 동월 대비 +3.8%(예상 +3.7%), 근원 PCE +3.4%(예상 +3.3%)",
+        "vsExpectation": "above",
+        "marketReaction": "근원 PCE는 2023년 11월 이후 가장 높은 수준이에요. 예상보다 높았지만 발표 직후 뉴욕증시는 상승 출발했다는 보도가 많아요(마감 결과는 확인 전)."
+      }
     },
     {
       "id": "2026-12-24-us-early-close",
