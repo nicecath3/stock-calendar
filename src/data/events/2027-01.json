@@ -1,6 +1,6 @@
 {
   "month": "2027-01",
-  "updatedAt": "2026-12-26T09:37:15+09:00",
+  "updatedAt": "2026-12-27T03:38:06+09:00",
   "events": [
     {
       "id": "2027-01-01-kr-holiday",
@@ -25,7 +25,7 @@
     {
       "id": "2027-01-01-kr-export",
       "date": "2027-01-01",
-      "time": "09:00",
+      "time": "11:00",
       "country": "KR",
       "category": "경제지표",
       "importance": 2,
