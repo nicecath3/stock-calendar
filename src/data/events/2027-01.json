@@ -1,6 +1,6 @@
 {
   "month": "2027-01",
-  "updatedAt": "2026-12-24T04:46:31+09:00",
+  "updatedAt": "2026-12-26T09:37:15+09:00",
   "events": [
     {
       "id": "2027-01-01-kr-holiday",
@@ -112,14 +112,14 @@
     },
     {
       "id": "2027-01-15-global-tsmc",
-      "date": "2027-01-15",
+      "date": "2027-01-14",
       "time": "15:00",
       "country": "GLOBAL",
       "category": "실적",
       "importance": 2,
       "title": "TSMC 4분기 실적 발표",
       "summary": "세계 최대 파운드리 실적과 올해 투자 계획이 나와요. AI 반도체 수요 전망에 따라 국내 반도체주도 함께 움직여요.",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "2027-01-15-us-option-expiry",
