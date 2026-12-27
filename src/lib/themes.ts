@@ -102,7 +102,7 @@ async function fetchHeatmap(): Promise<Heatmap> {
 }
 
 /**
- * 많이 오른 테마부터. 방문할 때마다 부르지 않고 1시간 동안 저장해 둬요.
+ * 많이 오른 테마부터. 방문할 때마다 부르지 않고 10분 동안 저장해 둬요.
  * 운영 중에 실패하면 오류를 그대로 던져요: Next.js 가 마지막으로 성공한 화면을 계속 보여주고 다음 방문 때 다시 받아요.
  * 빌드·개발 중에는 그럴 화면이 없어서 저장해 둔 값(fallback.json)을 써요.
  */
@@ -111,7 +111,7 @@ export async function getHeatmap(): Promise<{ date: string; themes: ThemeResult[
   let heatmap: Heatmap;
   try {
     heatmap = await fetchHeatmap();
-    cacheLife({ stale: 300, revalidate: 3600, expire: 60 * 60 * 24 * 30 });
+    cacheLife({ stale: 300, revalidate: 600, expire: 60 * 60 * 24 * 30 });
   } catch (e) {
     const noPreviousPage = process.env.NEXT_PHASE === "phase-production-build" || process.env.NODE_ENV === "development";
     if (!noPreviousPage) throw e;
