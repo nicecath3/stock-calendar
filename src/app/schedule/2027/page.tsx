@@ -163,7 +163,7 @@ export default function Annual2027Page() {
               </thead>
               <tbody>
                 {EXPIRY.map((r) => (
-                  <tr key={r.month} className={`border-b border-line last:border-0 `}>
+                  <tr key={r.month} className="border-b border-line last:border-0">
                     <th scope="row" className="whitespace-nowrap px-3 py-2.5 font-medium sm:px-4">
                       {r.month}월
                       {r.quarterly && (

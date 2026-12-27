@@ -158,7 +158,7 @@ export function CalendarGrid({
               )}
 
               {/* 모바일: 점으로 표시 (중요한 순서, 3개까지) */}
-              <span className={`mt-auto flex flex-wrap items-center justify-center gap-0.5 pb-0.5 sm:hidden`}>
+              <span className="mt-auto flex flex-wrap items-center justify-center gap-0.5 pb-0.5 sm:hidden">
                 {listed.slice(0, 3).map((e) => (
                   <span key={e.id} className={`rounded-full ${DOT_SHAPE[e.importance]} ${heatMark(e.importance, past)}`} />
                 ))}

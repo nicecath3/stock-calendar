@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useState, useSyncExternalStore } from "react";
 import type { GlossaryTerm } from "@/data/glossary";
 
-export interface GlossaryGroup {
+interface GlossaryGroup {
   title: string;
   terms: GlossaryTerm[];
 }
