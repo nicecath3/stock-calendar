@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-23",
+  "themes": [
+    {
+      "id": "semiconductor",
+      "change": 0.37,
+      "value": 5198506324996,
+      "up": 3,
+      "down": 1,
+      "count": 4
+    },
+    {
+      "id": "semi-equipment",
+      "change": -1.5,
+      "value": 329582201050,
+      "up": 2,
+      "down": 6,
+      "count": 8
+    },
+    {
+      "id": "semi-materials",
+      "change": -1.64,
+      "value": 67981282223,
+      "up": 0,
+      "down": 7,
+      "count": 8
+    },
+    {
+      "id": "electronic-parts",
+      "change": -0.77,
+      "value": 634425043900,
+      "up": 1,
+      "down": 4,
+      "count": 6
+    },
+    {
+      "id": "battery",
+      "change": -1.26,
+      "value": 401770897375,
+      "up": 0,
+      "down": 8,
+      "count": 8
+    },
+    {
+      "id": "auto",
+      "change": 1.04,
+      "value": 696315584262,
+      "up": 5,
+      "down": 2,
+      "count": 7
+    },
+    {
+      "id": "shipbuilding",
+      "change": 1.19,
+      "value": 182199549025,
+      "up": 7,
+      "down": 1,
+      "count": 8
+    },
+    {
+      "id": "defense",
+      "change": 0.96,
+      "value": 252286921788,
+      "up": 5,
+      "down": 2,
+      "count": 7
+    },
+    {
+      "id": "power-grid",
+      "change": 0.99,
+      "value": 335824503750,
+      "up": 5,
+      "down": 2,
+      "count": 8
+    },
+    {
+      "id": "nuclear",
+      "change": 5.63,
+      "value": 501616150590,
+      "up": 5,
+      "down": 0,
+      "count": 5
+    },
+    {
+      "id": "renewable",
+      "change": 1.33,
+      "value": 75521246400,
+      "up": 3,
+      "down": 2,
+      "count": 6
+    },
+    {
+      "id": "robot",
+      "change": -1.77,
+      "value": 119967917450,
+      "up": 3,
+      "down": 5,
+      "count": 8
+    },
+    {
+      "id": "internet",
+      "change": 0.78,
+      "value": 620114985475,
+      "up": 4,
+      "down": 3,
+      "count": 7
+    },
+    {
+      "id": "game",
+      "change": 2.65,
+      "value": 45385128525,
+      "up": 7,
+      "down": 0,
+      "count": 7
+    },
+    {
+      "id": "entertainment",
+      "change": -0.23,
+      "value": 40360647675,
+      "up": 2,
+      "down": 3,
+      "count": 6
+    },
+    {
+      "id": "cosmetics",
+      "change": 1.4,
+      "value": 155399216750,
+      "up": 8,
+      "down": 0,
+      "count": 8
+    },
+    {
+      "id": "biotech",
+      "change": -1.9,
+      "value": 192015532700,
+      "up": 1,
+      "down": 7,
+      "count": 8
+    },
+    {
+      "id": "pharma",
+      "change": 0.41,
+      "value": 203750711050,
+      "up": 4,
+      "down": 3,
+      "count": 8
+    },
+    {
+      "id": "medical",
+      "change": 0.29,
+      "value": 60726669845,
+      "up": 4,
+      "down": 2,
+      "count": 6
+    },
+    {
+      "id": "bank",
+      "change": 2.11,
+      "value": 253368545795,
+      "up": 9,
+      "down": 0,
+      "count": 9
+    },
+    {
+      "id": "securities",
+      "change": 1.28,
+      "value": 97283093650,
+      "up": 5,
+      "down": 0,
+      "count": 6
+    },
+    {
+      "id": "insurance",
+      "change": 2.53,
+      "value": 174846423266,
+      "up": 6,
+      "down": 0,
+      "count": 6
+    },
+    {
+      "id": "construction",
+      "change": 3.05,
+      "value": 253410577875,
+      "up": 5,
+      "down": 1,
+      "count": 6
+    },
+    {
+      "id": "steel",
+      "change": 2.77,
+      "value": 140064844235,
+      "up": 5,
+      "down": 1,
+      "count": 6
+    },
+    {
+      "id": "chemical",
+      "change": 1.89,
+      "value": 110839512500,
+      "up": 5,
+      "down": 1,
+      "count": 6
+    },
+    {
+      "id": "transport",
+      "change": 1.87,
+      "value": 86808955433,
+      "up": 4,
+      "down": 0,
+      "count": 5
+    },
+    {
+      "id": "food",
+      "change": 1.97,
+      "value": 70133260837,
+      "up": 8,
+      "down": 0,
+      "count": 8
+    },
+    {
+      "id": "retail",
+      "change": 2.85,
+      "value": 64467457100,
+      "up": 7,
+      "down": 0,
+      "count": 7
+    },
+    {
+      "id": "telecom",
+      "change": 1.24,
+      "value": 56493180970,
+      "up": 3,
+      "down": 0,
+      "count": 3
+    },
+    {
+      "id": "leisure",
+      "change": 1.07,
+      "value": 10621199915,
+      "up": 6,
+      "down": 0,
+      "count": 6
+    }
+  ]
+}

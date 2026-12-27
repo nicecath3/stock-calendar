@@ -10,7 +10,7 @@ export interface AnnualItem {
   note?: string;
 }
 
-export interface AnnualSource {
+interface AnnualSource {
   name: string;
   url: string;
 }
@@ -101,7 +101,7 @@ export const KR_HOLIDAYS: AnnualItem[] = [
 ];
 
 /** 선물·옵션 만기일 (규칙으로 계산) */
-export interface ExpiryRow {
+interface ExpiryRow {
   month: number;
   /** 3·6·9·12월: 네 마녀의 날 */
   quarterly: boolean;
