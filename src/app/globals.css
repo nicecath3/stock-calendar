@@ -19,6 +19,13 @@
   --heat-2: #f0a830;
   --heat-3: #e2531b;
   --closed: rgb(20 32 46 / 0.08);
+  /* 등락 (테마 히트맵에서만): 오름 빨강, 내림 파랑 */
+  --up-1: #f9dedb;
+  --up-2: #f0a39c;
+  --up-3: #c22f2f;
+  --down-1: #dbe6f7;
+  --down-2: #9dbcea;
+  --down-3: #2a5db8;
 }
 
 /* 다크 모드 */
@@ -33,6 +40,12 @@
   --heat-2: #f2b544;
   --heat-3: #f2683a;
   --closed: rgb(228 233 239 / 0.07);
+  --up-1: #3a232b;
+  --up-2: #6b2b33;
+  --up-3: #b83a3d;
+  --down-1: #1c2f4b;
+  --down-2: #28487a;
+  --down-3: #386bc0;
 }
 
 @theme inline {
@@ -47,6 +60,14 @@
   --color-heat-1: var(--heat-1);
   --color-heat-2: var(--heat-2);
   --color-heat-3: var(--heat-3);
+
+  /* 등락: 테마 히트맵 전용 */
+  --color-up-1: var(--up-1);
+  --color-up-2: var(--up-2);
+  --color-up-3: var(--up-3);
+  --color-down-1: var(--down-1);
+  --color-down-2: var(--down-2);
+  --color-down-3: var(--down-3);
 
   --font-sans: var(--font-plex-kr), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-display: var(--font-barlow), var(--font-plex-kr), sans-serif;
