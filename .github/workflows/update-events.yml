@@ -46,6 +46,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          # 예약된 때의 커밋이 아니라 지금의 최신 커밋을 받아요.
+          # 예약이 밀려 두 실행이 이어서 돌 때, 예비 실행이 앞 실행의 성공 기록을 보고 건너뛰게 해요.
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v5
         with:
