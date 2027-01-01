@@ -3,6 +3,7 @@ import type { MonthEvents } from "@/types/event";
 import m2026_11 from "./2026-11.json";
 import m2026_12 from "./2026-12.json";
 import m2027_01 from "./2027-01.json";
+import m2027_02 from "./2027-02.json";
 
 /** 월별 이벤트 데이터 목록 */
-export const MONTH_DATA = [m2026_11, m2026_12, m2027_01] as MonthEvents[];
+export const MONTH_DATA = [m2026_11, m2026_12, m2027_01, m2027_02] as MonthEvents[];

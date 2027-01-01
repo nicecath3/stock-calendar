@@ -1,0 +1,38 @@
+{
+  "month": "2027-02",
+  "updatedAt": "2027-01-02T06:08:55+09:00",
+  "events": [
+    {
+      "id": "2027-02-05-us-nfp",
+      "date": "2027-02-05",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 3,
+      "title": "미국 1월 고용보고서",
+      "summary": "1월 고용 상황을 보여주는 지표예요. 금리 기대를 바꿔 지수 변동을 키울 수 있어요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-02-11-us-cpi",
+      "date": "2027-02-11",
+      "time": "22:30",
+      "country": "US",
+      "category": "경제지표",
+      "importance": 3,
+      "title": "미국 1월 소비자물가(CPI)",
+      "summary": "물가 흐름을 확인하는 핵심 지표예요. 금리 전망에 영향을 줘요.",
+      "confirmed": true
+    },
+    {
+      "id": "2027-02-15-us-holiday",
+      "date": "2027-02-15",
+      "country": "US",
+      "category": "휴장",
+      "importance": 1,
+      "title": "미국 증시 휴장 (대통령의 날)",
+      "summary": "뉴욕증권거래소와 나스닥이 쉬어요.",
+      "confirmed": true
+    }
+  ]
+}
